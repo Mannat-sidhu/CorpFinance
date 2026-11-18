@@ -8,6 +8,8 @@ import { PROBLEMS } from './index';
 interface Blueprint {
   title: string;
   chapter: number;
+  /** Included in every paper (the multi-idea question). */
+  always?: boolean;
   /** For each part: the problems it may be, and its marks. */
   parts: { from: string[]; weight: number }[];
 }
@@ -58,6 +60,16 @@ export const BLUEPRINT: Blueprint[] = [
       { from: ['required-return', 'exam-beta-capm', 'implied-beta'], weight: 9 },
     ],
   },
+  {
+    title: 'Combined topics',
+    chapter: 6,
+    always: true,
+    parts: [
+      { from: ['capm-project-npv', 'risk-adjusted-choice'], weight: 9 },
+      { from: ['capm-gordon', 'delayed-dividend'], weight: 8 },
+      { from: ['growing-pi', 'real-capm'], weight: 8 },
+    ],
+  },
 ];
 
 /** A real paper has four questions. With more topics built than that, each sitting draws four. */
@@ -66,8 +78,10 @@ export const QUESTIONS_PER_PAPER = 4;
 /** The same seed always gives the same paper, so a half-sat paper can be rebuilt after a reload. */
 export function buildPaper(seed: number): QuestionPlan[] {
   const rng = mulberry32(seed);
-  // Draw four topics, then sit them in chapter order.
-  const chosen = shuffle(rng, BLUEPRINT).slice(0, QUESTIONS_PER_PAPER).sort((a, b) => a.chapter - b.chapter);
+  // The multi-idea question is always there; draw the rest, then sit them in chapter order.
+  const must = BLUEPRINT.filter((q) => q.always);
+  const rest = shuffle(rng, BLUEPRINT.filter((q) => !q.always)).slice(0, QUESTIONS_PER_PAPER - must.length);
+  const chosen = [...must, ...rest].sort((a, b) => a.chapter - b.chapter);
   return chosen.map((q) => ({
     title: q.title,
     chapter: q.chapter,

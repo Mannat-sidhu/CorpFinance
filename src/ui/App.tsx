@@ -10,6 +10,7 @@ import { Overlays, STAGE_LABEL } from './Overlays';
 import { BossPlayer, ExamPlayer, PracticePlayer, SessionPlayer } from './Play';
 import { ClinicPlayer } from './Clinic';
 import { ExamPaper } from './ExamPaper';
+import { MixedReview } from './MixedReview';
 import { Notebook } from './Notebook';
 import { YearEndScreen } from './YearEnd';
 import { Portrait } from './Portrait';
@@ -160,14 +161,25 @@ function ActMap() {
           <div className="eyebrow">Mock exam</div>
           <h2>The paper</h2>
           <p className="muted">
-            Four 25-mark questions in two hours, fresh numbers each time. No tips; marked only when you hand in.
+            Four 25-mark questions in two hours, fresh numbers each time, topics not announced. One question always mixes ideas from different chapters. No tips; marked only when you hand in.
             {save.papers.length ? ` Best so far: ${Math.max(...save.papers.map((p) => p.total))} / 100.` : ''}
             {save.paper ? ' A paper is in progress.' : ''}
           </p>
         </div>
-        <button type="button" className="btn" onClick={() => go({ name: 'paper' })}>
-          {save.paper ? 'Carry on with the paper' : 'Sit a mock paper'}
-        </button>
+        <span className="row" style={{ flexWrap: 'wrap' }}>
+          {(() => {
+            // The latest chapter with a boss beaten, from Chapter II.
+            const upTo = ACTS.filter((a) => !a.draft && a.number >= 2 && save.bosses[a.number]).map((a) => a.number).pop();
+            return upTo ? (
+              <button type="button" className="btn ghost" onClick={() => go({ name: 'mixed', upTo })} title="Questions from every chapter so far, shuffled and unlabelled">
+                Mixed review
+              </button>
+            ) : null;
+          })()}
+          <button type="button" className="btn" onClick={() => go({ name: 'paper' })}>
+            {save.paper ? 'Carry on with the paper' : 'Sit a mock paper'}
+          </button>
+        </span>
       </section>
 
       <div className="chapters">
@@ -264,6 +276,19 @@ function ActMap() {
                       </button>
                       <div className="node-title">Year {act.number} end</div>
                       <div className="node-sub">{closed ? 'Books closed.' : 'Cash in, cash out, and a little luck.'}</div>
+                    </li>
+                  );
+                })()}
+                {act.number >= 2 && act.boss && (() => {
+                  const open = !!save.bosses[act.number];
+                  const last = save.reviews.filter((r) => r.upTo === act.number).slice(-1)[0];
+                  return (
+                    <li className={`node mixed${last ? ' done' : ''}${open && !last ? ' current' : ''}${!open ? ' locked' : ''}`}>
+                      <button type="button" className="node-dot" disabled={!open} onClick={() => go({ name: 'mixed', upTo: act.number })} aria-label={`Mixed review, chapters I to ${act.numeral}`}>
+                        {open ? '⇄' : '🔒'}
+                      </button>
+                      <div className="node-title">Mixed review</div>
+                      <div className="node-sub">{last ? <Stars n={starsFor(last.score, last.max)} /> : `Chapters I–${act.numeral}, shuffled and unlabelled.`}</div>
                     </li>
                   );
                 })()}
@@ -532,6 +557,7 @@ export function App() {
         {screen.name === 'progress' && <Progress />}
         {screen.name === 'notebook' && <Notebook />}
         {screen.name === 'paper' && <ExamPaper />}
+        {screen.name === 'mixed' && <MixedReview key={screen.upTo} upTo={screen.upTo} />}
         {screen.name === 'clinic' && <ClinicPlayer sessionId={screen.sessionId} />}
         {screen.name === 'settings' && <Settings />}
       </main>

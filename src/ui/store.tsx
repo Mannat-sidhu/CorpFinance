@@ -18,6 +18,7 @@ export type Screen =
   | { name: 'yearend'; act: number }
   | { name: 'notebook' }
   | { name: 'paper' }
+  | { name: 'mixed'; upTo: number }
   | { name: 'clinic'; sessionId: string }
   | { name: 'practice'; concept: ConceptId }
   | { name: 'progress' }

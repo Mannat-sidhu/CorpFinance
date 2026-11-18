@@ -183,6 +183,11 @@ export interface CalcProblem<P = any> {
   concept: ConceptId;
   /** Earlier concepts this problem reuses. */
   uses?: ConceptId[];
+  /**
+   * A question that needs ideas from more than one chapter. It appears only in mixed reviews and
+   * mock papers (never in single-topic practice), and credits every idea it used.
+   */
+  integrated?: boolean;
   base: P;
   vary: (rng: () => number) => P;
   build: (p: P) => ProblemInstance;

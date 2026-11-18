@@ -36,6 +36,14 @@ export const isCleared = (rec: SessionRecord | undefined): boolean => !!rec && r
 /** Share of marks needed to clear an episode without the clinic. */
 export const CLEAR_AT = 0.7;
 
+/** A mixed review finished: how it went across the chapters up to `upTo`. */
+export interface ReviewRecord {
+  at: number;
+  upTo: number;
+  score: number;
+  max: number;
+}
+
 export interface NewsItem {
   at: number;
   delta: number;
@@ -63,6 +71,8 @@ export interface SaveData {
   paper: PaperAttempt | null;
   /** Mock papers finished. */
   papers: PaperRecord[];
+  /** Mixed reviews finished. */
+  reviews: ReviewRecord[];
   /** Story years already settled at a year-end screen. */
   yearsClosed: number[];
   resume: {
@@ -141,6 +151,7 @@ export function freshSave(houseName = 'Atelier Noor', now = Date.now()): SaveDat
     slips: [],
     paper: null,
     papers: [],
+    reviews: [],
     yearsClosed: [],
     resume: null,
     mastery: {},

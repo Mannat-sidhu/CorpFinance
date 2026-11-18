@@ -7,6 +7,7 @@ import type { BriefProblem, ConceptId, Outcome, Problem, TableProblem } from '..
 import { Bubble, Chat } from './Chat';
 import { ClassifyRunner } from './Classify';
 import { ProblemRunner, type RunMode, type RunResult } from './ProblemRunner';
+import { ideasOf } from '../content';
 import { MatchRunner } from './Match';
 import { useGame } from './store';
 import { WorksheetRunner } from './Worksheet';
@@ -50,7 +51,7 @@ export function BriefRunner({ problem, seed, onDone, intro, exam }: { problem: B
       {intro}
       <div className="game-title">
         <span className="game-kind">Brief the board</span>
-        <h2 id="brief-title">{problem.title}</h2>
+        <h2 id="brief-title">{exam ? 'Written answer' : problem.title}</h2>
       </div>
       <Chat beats={problem.prompt} host={problem.host} plain={exam} />
       <div className="ask-card">
@@ -225,6 +226,7 @@ interface RoundRunnerProps {
   outcomeNote?: boolean;
   /** Paper conditions: plain prompts, nothing marked on screen. */
   exam?: boolean;
+  methodsAct?: number;
   onDone: (r: RoundResult) => void;
 }
 
@@ -237,6 +239,7 @@ function Round({
   intro,
   outcomeNote,
   exam,
+  methodsAct,
   onDone,
 }: {
   problem: Problem;
@@ -247,6 +250,7 @@ function Round({
   intro?: ReactNode;
   outcomeNote?: boolean;
   exam?: boolean;
+  methodsAct?: number;
   onDone: (r: RoundResult) => void;
 }) {
   switch (problem.kind) {
@@ -260,7 +264,8 @@ function Round({
           intro={intro}
           outcomeNote={outcomeNote}
           exam={exam}
-          onDone={(r) => onDone({ score: r.score, max: r.max, clean: { [problem.concept]: r.clean }, calc: r, slips: r.slips })}
+          methodsAct={methodsAct}
+          onDone={(r) => onDone({ score: r.score, max: r.max, clean: Object.fromEntries((problem.integrated ? ideasOf(problem) : [problem.concept]).map((c) => [c, r.clean])), calc: r, slips: r.slips })}
         />
       );
     case 'classify':

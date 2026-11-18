@@ -373,3 +373,12 @@ Each question has its own answer and is graded by the same engine.
 - **Mock paper:** now five topics; each sitting draws four.
 - **Gaps:** Ch7 P11 (variance of two stocks from monthly data) and P18 (the safest portfolio with a stock you can't sell) have no dedicated problem; P11 is the same calculation as `stock-sd` and `two-stock-cov`. Ch8 P2(b) (which action gives the safest portfolio) is covered by `portfolio-beta`'s explanation.
 - **Lecture 7 and later:** still to come. When it arrives, add the next chapter the same way.
+
+## 10. Cumulative testing (built, 17 November 2026)
+
+- **Why:** each chapter's tests drew only on that chapter, so the player always knew which idea applied. The exam won't say.
+- **Mixed review:** a node after each chapter's boss from Chapter II (and a button on the map). 8 questions from chapters I to N, interleaved (no chapter supplies more than a third, rounded up), no titles, the same complete method list for every question (previously sized by the question's own chapter, which gave the chapter away). Two or more multi-idea questions when they exist.
+- **Multi-idea questions:** `integrated: true` on a CalcProblem. Six exist (IV+V twice, III+V, I+IV, I+III, II+V). They never appear in single-topic practice or pop quizzes (those chapters haven't been taught together), and a clean answer credits every idea in `ideasOf(problem)`.
+- **Reveal:** after marking, each question lists the ideas and chapters it combined and the method it needed, even when left blank.
+- **Mock paper:** question titles are hidden while sitting; a 'Combined topics' question is always included.
+- **For each new chapter:** add its problems to the pool automatically (any calc or brief whose ideas are at or below the chapter), and add 1–2 multi-idea problems that pair the new chapter with an earlier one.

@@ -6,13 +6,13 @@ import { pickInt, pickOne, pickRate } from '../engine/rng';
 import type { BriefProblem, CalcProblem, ClassifyProblem, DecisionOption, InputSpec, Problem, ProblemInstance, StoryBeat, TimelineSpec } from '../engine/types';
 import { defineCalc, range, rd, w0, w2, w4 } from './helpers';
 
-const word = (n: number) => ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][n] ?? String(n);
-const signed = (n: number, dp = 1) => (n < 0 ? '−' : '') + Math.abs(n).toFixed(dp).replace(/\.0+$/, '');
-const pc = (n: number) => `${signed(n)}%`;
-const list = (xs: number[]) => xs.map(pc).join(', ');
+export const word = (n: number) => ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][n] ?? String(n);
+export const signed = (n: number, dp = 1) => (n < 0 ? '−' : '') + Math.abs(n).toFixed(dp).replace(/\.0+$/, '');
+export const pc = (n: number) => `${signed(n)}%`;
+export const list = (xs: number[]) => xs.map(pc).join(', ');
 
 /** A one-year holding: money out today, money back in a year. */
-const oneYear = (out: string, back: string, explain: string): TimelineSpec => ({
+export const oneYear = (out: string, back: string, explain: string): TimelineSpec => ({
   unit: 'year',
   show: 2,
   streams: [
@@ -30,11 +30,11 @@ const yearlyReturns = (label: string, n: number): TimelineSpec => ({
   explain: `One return for each of years 1 to ${n}.`,
 });
 
-interface Spec {
+export interface Spec {
   prompt: (string | StoryBeat)[];
   ask: string;
   timeline: TimelineSpec;
-  formula: { options: string[]; correct: string; explain: string };
+  formula: ProblemInstance['formula'];
   inputs: InputSpec[];
   solve: (v: Record<string, number>) => number;
   answer: ProblemInstance['answer'];
@@ -46,13 +46,13 @@ interface Spec {
 }
 
 /** Builds a full instance; no decision here changes the house's value, so outcomes are all zero. */
-const make = (s: Spec): ProblemInstance => ({
+export const make = (s: Spec): ProblemInstance => ({
   ...s,
   outcomes: Object.fromEntries(s.decision.options.map((o) => [o.id, { valueDelta: 0, news: s.news }])),
   cfoLine: s.cfoLine,
 });
 
-const yesNo = (yes: string, no: string): DecisionOption[] => [
+export const yesNo = (yes: string, no: string): DecisionOption[] => [
   { id: 'yes', label: yes },
   { id: 'no', label: no },
 ];

@@ -136,7 +136,6 @@ export function ExamPaper() {
   const cur = flat[idx];
   if (!cur) return null;
   const problem = PROBLEMS[cur.part.problem];
-  const q = plan[cur.qi];
   const low = msLeft < 10 * 60_000;
 
   const complete = (r: RoundResult) => {
@@ -170,7 +169,7 @@ export function ExamPaper() {
           {attempt.timed && <span className={`paper-clock num-tab${low ? ' low' : ''}`} aria-label="Time left">{clock(msLeft)}</span>}
         </div>
         <h1>
-          Question {cur.qi + 1}: {q.title}
+          Question {cur.qi + 1}
         </h1>
         <div className="progress-dots" aria-hidden>
           {flat.map((_, k) => (
@@ -184,6 +183,7 @@ export function ExamPaper() {
         params={cur.part.params}
         mode="unguided"
         exam
+        methodsAct={Math.max(...plan.map((x) => x.chapter))}
         seed={attempt.seed + idx}
         intro={
           <div className="pop-quiz">

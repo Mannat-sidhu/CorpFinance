@@ -2851,3 +2851,7 @@ body {
   text-decoration-thickness: 1px;
   text-underline-offset: 2px;
 }
+.node.mixed .node-dot {
+  border-style: dotted;
+  border-radius: 40% 60% 40% 60%;
+}

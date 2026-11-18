@@ -176,6 +176,7 @@ export function ProblemRunner({
   intro,
   outcomeNote,
   exam,
+  methodsAct,
 }: {
   problem: CalcProblem;
   params: unknown;
@@ -187,13 +188,15 @@ export function ProblemRunner({
   outcomeNote?: boolean;
   /** Paper conditions: plain prompt, and nothing is marked on screen. The caller gets the marks at hand-in. */
   exam?: boolean;
+  /** On a paper, offer every method taught up to this chapter, whatever the question's own chapter: the list mustn't give the topic away. */
+  methodsAct?: number;
 }) {
   const { openFormulas, openLesson } = useGame();
   const inst = useMemo(() => problem.build(params ?? problem.base), [problem, params]);
   const order = useMemo(() => {
     const rng = mulberry32(seed);
-    return { formulas: shuffle(rng, formulaChoices(problem, inst, mode)), why: shuffle(rng, inst.decision.why) };
-  }, [problem, inst, mode, seed]);
+    return { formulas: shuffle(rng, formulaChoices(problem, inst, mode, methodsAct)), why: shuffle(rng, inst.decision.why) };
+  }, [problem, inst, mode, seed, methodsAct]);
 
   const unguided = mode === 'unguided';
   const [stepIdx, setStepIdx] = useState(0);
@@ -540,7 +543,8 @@ export function ProblemRunner({
       {intro}
       <div className="game-title">
         <span className="game-kind">{unguided ? 'On your own · show your working' : mode === 'prompted' ? 'Your move · one tip only' : 'Your move'}</span>
-        <h2 id="problem-title">{problem.title}</h2>
+        {/* On a paper the title would give the topic away: working that out is part of the test. */}
+        <h2 id="problem-title">{exam ? 'Show your working' : problem.title}</h2>
       </div>
       <Chat beats={inst.prompt} host={problem.host} plain={exam} />
       <div className="ask-card">
@@ -659,10 +663,10 @@ const accepted = (inst: ProblemInstance) => [
  * Formula choices fade with help. Guided: the problem's own shortlist, with the maths.
  * Prompted: widened to everything from this chapter (up to 8). Unguided: everything taught so far.
  */
-function formulaChoices(problem: CalcProblem, inst: ProblemInstance, mode: RunMode): string[] {
+function formulaChoices(problem: CalcProblem, inst: ProblemInstance, mode: RunMode, methodsAct?: number): string[] {
   const own = inst.formula.options;
   if (mode === 'guided') return own;
-  const act = CONCEPTS[problem.concept].act;
+  const act = methodsAct ?? CONCEPTS[problem.concept].act;
   if (mode === 'unguided') return [...new Set([...methodsUpTo(act), inst.formula.correct])];
   const extra = methodsOf(act).filter((id) => !own.includes(id));
   return [...own, ...extra].slice(0, Math.max(8, own.length));

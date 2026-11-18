@@ -14,6 +14,7 @@ import { ACT5_CONCEPTS } from './act-5-concepts';
 import { ACT5_PROBLEMS } from './act-5-problems';
 import { ACTS } from './acts';
 import { EXAM_PROBLEMS } from './exam-rooms';
+import { INTEGRATED_PROBLEMS } from './integrated';
 import { MATCH_PROBLEMS } from './matches';
 import { EXTRA_PROBLEMS } from './practice-extra';
 import { METHODS } from './methods';
@@ -23,7 +24,7 @@ export { CHARACTERS, FORMULA_SHEET, METHODS } from './methods';
 
 export const CONCEPTS: Record<ConceptId, Concept> = Object.fromEntries([...ACT1_CONCEPTS, ...ACT2_CONCEPTS, ...ACT3_CONCEPTS, ...ACT4_CONCEPTS, ...ACT5_CONCEPTS].map((c) => [c.id, c]));
 
-export const PROBLEMS: Record<string, Problem> = Object.fromEntries([...ACT1_PROBLEMS, ...ACT2_PROBLEMS, ...ACT3_PROBLEMS, ...ACT4_PROBLEMS, ...ACT5_PROBLEMS, ...EXAM_PROBLEMS, ...MATCH_PROBLEMS, ...EXTRA_PROBLEMS].map((p) => [p.id, p]));
+export const PROBLEMS: Record<string, Problem> = Object.fromEntries([...ACT1_PROBLEMS, ...ACT2_PROBLEMS, ...ACT3_PROBLEMS, ...ACT4_PROBLEMS, ...ACT5_PROBLEMS, ...EXAM_PROBLEMS, ...INTEGRATED_PROBLEMS, ...MATCH_PROBLEMS, ...EXTRA_PROBLEMS].map((p) => [p.id, p]));
 
 export const ALL_CONCEPT_IDS: ConceptId[] = ACTS.flatMap((a) => a.concepts);
 
@@ -31,11 +32,18 @@ export const ALL_CONCEPT_IDS: ConceptId[] = ACTS.flatMap((a) => a.concepts);
 export function problemsFor(concept: ConceptId): Problem[] {
   return Object.values(PROBLEMS).filter(
     (p) =>
-      (p.kind !== 'match' && p.concept === concept) ||
+      !(p.kind === 'calc' && p.integrated) &&
+      ((p.kind !== 'match' && p.concept === concept) ||
       (p.kind === 'classify' && p.items.some((i) => i.concept === concept)) ||
-      (p.kind === 'worksheet' && p.build(p.base).rows.some((r) => r.concept === concept)),
+        (p.kind === 'worksheet' && p.build(p.base).rows.some((r) => r.concept === concept))),
   );
 }
+
+/** Every idea a problem draws on: its own, and any earlier ones it reuses. */
+export const ideasOf = (p: Problem): ConceptId[] => [p.concept, ...(p.kind === 'calc' || p.kind === 'match' ? (p.uses ?? []) : [])].filter((c, i, a) => CONCEPTS[c] && a.indexOf(c) === i);
+
+/** The latest chapter a problem needs. A question using Chapter I and Chapter V ideas is a Chapter V question. */
+export const chapterOf = (p: Problem): number => Math.max(...ideasOf(p).map((c) => CONCEPTS[c].act));
 
 export const PRACTISABLE: ConceptId[] = ALL_CONCEPT_IDS.filter((id) => problemsFor(id).length > 0);
 
