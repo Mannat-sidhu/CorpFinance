@@ -143,12 +143,12 @@ export const ACT_5: Act = {
     title: 'The investment committee',
     intro: [
       { who: 'narrator', text: 'Year-end. The committee meets to approve the portfolio, and Margaux has put her papers away.' },
-      { who: 'margaux', text: 'Treasury bills pay 4%. The market is expected to return 12%. Six questions: required returns, an implied beta, a portfolio, a mix, and a short explanation. No help.' },
+      { who: 'margaux', text: 'Treasury bills pay 3%. The market is expected to return 10%. Six questions: required returns, an implied beta, a portfolio, a mix, and a short explanation. No help.' },
     ],
     problems: [
-      { problem: 'required-return', params: { rf: 4, rm: 12, beta: 1.5, expected: 15 } },
-      { problem: 'required-return', params: { rf: 4, rm: 12, beta: 0.8, expected: 9.8 } },
-      { problem: 'implied-beta', params: { rf: 4, rm: 12, r: 11.2 } },
+      { problem: 'required-return', params: { rf: 3, rm: 10, beta: 1.3, expected: 11.5 } },
+      { problem: 'required-return', params: { rf: 3, rm: 10, beta: 0.6, expected: 8 } },
+      { problem: 'implied-beta', params: { rf: 3, rm: 10, r: 9.5 } },
       { problem: 'scrooge-portfolio' },
       { problem: 'mix-risk-free' },
       { problem: 'why-not-all-risk' },

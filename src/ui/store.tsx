@@ -4,7 +4,7 @@ import { recordAttempt, recordSpotCheck, introduce } from '../engine/mastery';
 import { addHoldings, holdingsOf } from '../engine/holdings';
 import { addSlips, fixConcept, type NewSlip } from '../engine/slips';
 import { LocalSaveStore, freshSave, type SaveData, type SaveStore } from '../engine/save';
-import { seedHoldings } from '../content';
+import { ACTS, CONCEPTS, seedHoldings } from '../content';
 import type { ConceptId, Outcome, Stage } from '../engine/types';
 
 const store: SaveStore = new LocalSaveStore(seedHoldings);
@@ -19,6 +19,7 @@ export type Screen =
   | { name: 'notebook' }
   | { name: 'paper' }
   | { name: 'mixed'; upTo: number }
+  | { name: 'company' }
   | { name: 'clinic'; sessionId: string }
   | { name: 'practice'; concept: ConceptId }
   | { name: 'progress' }
@@ -96,9 +97,25 @@ export function GameProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const root = document.documentElement;
-    if (save.settings.theme === 'system') delete root.dataset.theme;
-    else root.dataset.theme = save.settings.theme;
-  }, [save.settings.theme]);
+    root.dataset.theme = 'dark';
+  }, []);
+
+  // Each chapter has its own colour; the accent follows whichever chapter the screen belongs to.
+  useEffect(() => {
+    const root = document.documentElement;
+    const act =
+      screen.name === 'play' || screen.name === 'clinic'
+        ? ACTS.find((a) => a.sessions.some((x) => x.id === screen.sessionId))?.number
+        : screen.name === 'boss' || screen.name === 'exam' || screen.name === 'yearend'
+          ? screen.act
+          : screen.name === 'mixed'
+            ? screen.upTo
+            : screen.name === 'practice'
+              ? CONCEPTS[screen.concept]?.act
+              : undefined;
+    if (act) root.dataset.chapter = String(act);
+    else delete root.dataset.chapter;
+  }, [screen]);
 
   const go = useCallback((s: Screen) => {
     setScreen((cur) => {

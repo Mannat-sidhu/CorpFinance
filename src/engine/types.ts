@@ -189,6 +189,8 @@ export interface CalcProblem<P = any> {
    */
   integrated?: boolean;
   base: P;
+  /** The assigned-problem figures this scenario mirrors. Kept for tests only: the game plays on fresh numbers. */
+  real?: P;
   vary: (rng: () => number) => P;
   build: (p: P) => ProblemInstance;
   paper?: string;
@@ -295,6 +297,8 @@ export interface WorksheetProblem<P = any> {
   host: CharacterId;
   concept: ConceptId;
   base: P;
+  /** The assigned-problem figures this scenario mirrors. Kept for tests only: the game plays on fresh numbers. */
+  real?: P;
   vary: (rng: () => number) => P;
   build: (p: P) => WorksheetInstance;
 }

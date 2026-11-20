@@ -5,7 +5,7 @@ import type { BriefProblem, CalcProblem, TableProblem } from '../src/engine/type
 
 const answerOf = (id: string, params?: unknown) => {
   const p = PROBLEMS[id] as CalcProblem;
-  const inst = p.build(params ?? p.base);
+  const inst = p.build(params ?? (p.real ?? p.base));
   return inst.solve(expectedValues(inst.inputs));
 };
 const near = (a: number, e: number, dp = 2) => expect(a).toBeCloseTo(e, dp);
@@ -50,14 +50,17 @@ describe('Chapter III story numbers match the Ch4 problems and slides', () => {
   it('slides ABC Software: PVGO = 44.44 (with EPS 8.33 rounding)', () => near(answerOf('pvgo-house'), 44.44, 1));
   it('Q4: PVGO = 333.33 − 187.50 = 145.83', () => near(answerOf('growth-premium'), 145.83));
   it('slides two-stage: D0 1, 6% for 7 years, r 20% → 6.49', () => near(answerOf('two-stage'), 6.49));
-  it('P18 at 10%: Céleste ≈ 104.5 beats Aurore 100 and Belcour 83.33', () => {
+  it('P18 real figures at 10%: Céleste ≈ 104.5 beats Aurore 100 and Belcour 83.33', () => {
+    near(answerOf('two-stage', { D: 5, basis: 'next', g: 20, last: 6, r: 10, market: null, compare: [], name: 'Céleste' }), 104.5, 0);
+  });
+  it('boss at 10%: Céleste ≈ 98.8 beats Aurore 90 and Belcour 80', () => {
     const boss = ACTS[2].boss!;
     const p = PROBLEMS['two-stage'] as CalcProblem;
     const inst = p.build(boss.problems[1].params);
-    near(inst.solve(expectedValues(inst.inputs)), 104.5, 0);
+    near(inst.solve(expectedValues(inst.inputs)), 98.8, 0);
     expect(inst.decision.options.find((o) => o.id === inst.decision.correct)!.label).toBe('Céleste');
   });
-  it('P18 at 7%: Belcour (166.67) is worth most', () => {
+  it('boss at 7%: Belcour (200) is worth most', () => {
     const boss = ACTS[2].boss!;
     const p = PROBLEMS['two-stage'] as CalcProblem;
     const inst = p.build(boss.problems[2].params);

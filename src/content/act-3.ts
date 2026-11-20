@@ -81,18 +81,18 @@ export const ACT_3: Act = {
     title: 'Three houses',
     intro: [
       { who: 'celine', text: 'Final test before I sign. Three listed houses: Aurore, Belcour and Céleste. I can buy one.' },
-      { who: 'celine', text: 'Aurore pays €10 a share forever. Belcour pays €5 next year, growing 4% a year forever. Céleste pays €5 next year, growing 20% a year until year 6, then flat.' },
+      { who: 'celine', text: 'Aurore pays €9 a share forever. Belcour pays €4 next year, growing 5% a year forever. Céleste pays €5 next year, growing 30% a year until year 4, then flat.' },
       { who: 'margaux', text: 'Value them at 10%, then at 7%. On your own.' },
     ],
     problems: [
-      { problem: 'gordon-d0', params: { D: 5, g: 4, r: 10, basis: 'next', market: 80, name: 'Belcour' } },
+      { problem: 'gordon-d0', params: { D: 4, g: 5, r: 10, basis: 'next', market: 72, name: 'Belcour' } },
       {
         problem: 'two-stage',
-        params: { D: 5, basis: 'next', g: 20, last: 6, r: 10, market: null, compare: [{ label: 'Aurore', value: 100 }, { label: 'Belcour', value: 250 / 3 }], name: 'Céleste' },
+        params: { D: 5, basis: 'next', g: 30, last: 4, r: 10, market: null, compare: [{ label: 'Aurore', value: 90 }, { label: 'Belcour', value: 80 }], name: 'Céleste' },
       },
       {
         problem: 'two-stage',
-        params: { D: 5, basis: 'next', g: 20, last: 6, r: 7, market: null, compare: [{ label: 'Aurore', value: 10 / 0.07 }, { label: 'Belcour', value: 5 / 0.03 }], name: 'Céleste' },
+        params: { D: 5, basis: 'next', g: 30, last: 4, r: 7, market: null, compare: [{ label: 'Aurore', value: 9 / 0.07 }, { label: 'Belcour', value: 4 / 0.02 }], name: 'Céleste' },
       },
       { problem: 'growth-premium' },
     ],

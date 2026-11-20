@@ -17,6 +17,7 @@ import { EXAM_PROBLEMS } from './exam-rooms';
 import { INTEGRATED_PROBLEMS } from './integrated';
 import { MATCH_PROBLEMS } from './matches';
 import { EXTRA_PROBLEMS } from './practice-extra';
+import { freshen } from './fresh';
 import { METHODS } from './methods';
 
 export { ACTS } from './acts';
@@ -24,7 +25,7 @@ export { CHARACTERS, FORMULA_SHEET, METHODS } from './methods';
 
 export const CONCEPTS: Record<ConceptId, Concept> = Object.fromEntries([...ACT1_CONCEPTS, ...ACT2_CONCEPTS, ...ACT3_CONCEPTS, ...ACT4_CONCEPTS, ...ACT5_CONCEPTS].map((c) => [c.id, c]));
 
-export const PROBLEMS: Record<string, Problem> = Object.fromEntries([...ACT1_PROBLEMS, ...ACT2_PROBLEMS, ...ACT3_PROBLEMS, ...ACT4_PROBLEMS, ...ACT5_PROBLEMS, ...EXAM_PROBLEMS, ...INTEGRATED_PROBLEMS, ...MATCH_PROBLEMS, ...EXTRA_PROBLEMS].map((p) => [p.id, p]));
+export const PROBLEMS: Record<string, Problem> = Object.fromEntries([...ACT1_PROBLEMS, ...ACT2_PROBLEMS, ...ACT3_PROBLEMS, ...ACT4_PROBLEMS, ...ACT5_PROBLEMS, ...EXAM_PROBLEMS, ...INTEGRATED_PROBLEMS, ...MATCH_PROBLEMS, ...EXTRA_PROBLEMS].map((p) => [p.id, freshen(p)]));
 
 export const ALL_CONCEPT_IDS: ConceptId[] = ACTS.flatMap((a) => a.concepts);
 

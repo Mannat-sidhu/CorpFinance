@@ -10,6 +10,7 @@ import { Overlays, STAGE_LABEL } from './Overlays';
 import { BossPlayer, ExamPlayer, PracticePlayer, SessionPlayer } from './Play';
 import { ClinicPlayer } from './Clinic';
 import { ExamPaper } from './ExamPaper';
+import { CompanyYear } from './CompanyYear';
 import { MixedReview } from './MixedReview';
 import { Notebook } from './Notebook';
 import { YearEndScreen } from './YearEnd';
@@ -156,6 +157,17 @@ function ActMap() {
         ) : null}
       </section>
 
+      <section className="paper-entry company-entry">
+        <div>
+          <div className="eyebrow">One company, five chapters</div>
+          <h2>A year at the atelier</h2>
+          <p className="muted">One file of facts about Atelier Noor: the loan, the bond, the share and the expansion all hang together. Work through a fresh year, then say what else moves when something changes.</p>
+        </div>
+        <button type="button" className="btn" onClick={() => go({ name: 'company' })}>
+          Start a year
+        </button>
+      </section>
+
       <section className="paper-entry">
         <div>
           <div className="eyebrow">Mock exam</div>
@@ -199,7 +211,7 @@ function ActMap() {
               </article>
             );
           return (
-            <article key={act.number} className="chapter open">
+            <article key={act.number} className="chapter open" style={{ ['--ch' as string]: `var(--c${act.number})` }}>
               <div className="chapter-head">
                 <span className="chapter-n">{act.numeral}</span>
                 <div>
@@ -439,19 +451,9 @@ function Settings() {
           onChange={(e) => e.target.value && setSave((s) => ({ ...s, settings: { ...s.settings, examDate: e.target.value } }))}
         />
       </div>
-      <div className="form-row">
-        <label htmlFor="theme">Appearance</label>
-        <select
-          id="theme"
-          className="text-input"
-          value={save.settings.theme}
-          onChange={(e) => setSave((s) => ({ ...s, settings: { ...s.settings, theme: e.target.value as 'system' } }))}
-        >
-          <option value="system">Match this device</option>
-          <option value="light">Light</option>
-          <option value="dark">Dark</option>
-        </select>
-      </div>
+      <p className="muted" style={{ maxWidth: 560 }}>
+        Prefer the first edition? It is still here, with its own save: <a href="./v1/">open Atelier Noor v1</a>. Your progress was copied across once, and nothing in v1 is changed by playing this one.
+      </p>
 
       <h2 style={{ fontSize: 22, marginTop: 34 }}>Your save file</h2>
       <p className="muted" style={{ maxWidth: 560 }}>
@@ -557,6 +559,7 @@ export function App() {
         {screen.name === 'progress' && <Progress />}
         {screen.name === 'notebook' && <Notebook />}
         {screen.name === 'paper' && <ExamPaper />}
+        {screen.name === 'company' && <CompanyYear />}
         {screen.name === 'mixed' && <MixedReview key={screen.upTo} upTo={screen.upTo} />}
         {screen.name === 'clinic' && <ClinicPlayer sessionId={screen.sessionId} />}
         {screen.name === 'settings' && <Settings />}

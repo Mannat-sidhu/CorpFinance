@@ -19,6 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -26,6 +28,13 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      # The first edition, kept playable at /v1/ from the v1 tag.
+      - run: |
+          git worktree add ../v1 v1
+          cd ../v1
+          npm ci
+          npm run build
+          cp -r dist "$GITHUB_WORKSPACE/dist/v1"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

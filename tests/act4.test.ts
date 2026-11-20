@@ -6,7 +6,7 @@ import type { CalcProblem, WorksheetProblem } from '../src/engine/types';
 
 const answerOf = (id: string, params?: unknown) => {
   const p = PROBLEMS[id] as CalcProblem;
-  const inst = p.build(params ?? p.base);
+  const inst = p.build(params ?? (p.real ?? p.base));
   return inst.solve(expectedValues(inst.inputs));
 };
 const near = (a: number, e: number, dp = 2) => expect(a).toBeCloseTo(e, dp);
@@ -31,8 +31,8 @@ describe('Chapter IV against the Ch5–6 problem set and slides', () => {
   it('P10: incremental IRR 10%, so Alpha at 8%', () => {
     near(answerOf('incremental-irr'), 10, 3);
     const p = PROBLEMS['incremental-irr'] as CalcProblem;
-    expect(p.build(p.base).decision.correct).toBe('big');
-    expect(p.build({ ...p.base, r: 12 }).decision.correct).toBe('small');
+    expect(p.build(p.real ?? p.base).decision.correct).toBe('big');
+    expect(p.build({ ...(p.real ?? p.base), r: 12 }).decision.correct).toBe('small');
   });
   it('P12 has the same incremental flows: 10%', () =>
     near(answerOf('incremental-irr', { big: [-400000, 250000, 300000], small: [-200000, 140000, 179000], r: 9 }), 10, 3));
@@ -40,13 +40,13 @@ describe('Chapter IV against the Ch5–6 problem set and slides', () => {
   it('capital rationing: buttons + scarves (€110,000) beat the workshop (€90,000)', () => {
     near(answerOf('capital-rationing'), 110000);
     const p = PROBLEMS['capital-rationing'] as CalcProblem;
-    expect(p.build(p.base).decision.correct).toBe('bc');
+    expect(p.build(p.real ?? p.base).decision.correct).toBe('bc');
   });
 });
 
 describe('P14 Better Mousetrap worksheet', () => {
   const ws = PROBLEMS['handbag-worksheet'] as WorksheetProblem;
-  const inst = ws.build(ws.base);
+  const inst = ws.build(ws.real ?? ws.base);
   const truth = markWorksheet(inst.rows, inst.years, {}).truth;
   it('net cash flows: −6.2, 1.385, 1.49, 2.55, 2.71, 2.265 (€m)', () => {
     [-6.2, 1.385, 1.49, 2.55, 2.71, 2.265].forEach((v, i) => near(truth.net[i], v, 6));
@@ -78,23 +78,26 @@ describe('P14 Better Mousetrap worksheet', () => {
   });
 });
 
-describe('2022 paper Q4: Projects X and Y at 12%', () => {
+describe('Boss: Projects X and Y at 12% (fresh numbers)', () => {
   const boss = ACTS[3].boss!;
   const run = (i: number) => {
     const p = PROBLEMS[boss.problems[i].problem] as CalcProblem;
-    const inst = p.build(boss.problems[i].params ?? p.base);
+    const inst = p.build(boss.problems[i].params ?? (p.real ?? p.base));
     return { inst, v: inst.solve(expectedValues(inst.inputs)) };
   };
-  it('payback Y = 1.76 years (X = 2.22)', () => {
-    near(run(0).v, 1.76);
+  it('the real 2022 figures still solve: payback Y 1.76, X 2.22; NPVs 12,212.6 and 2,150.4', () => {
+    near(f.paybackYears([-12600, 1200, 15000, -1600, 4500]), 1.76, 2);
     near(f.paybackYears([-21000, 5500, 9000, 30200, -580]), 2.215, 2);
+    near(f.npv(0.12, [-21000, 5500, 9000, 30200, -580]), 12212.6, 0);
+    near(f.npv(0.12, [-12600, 1200, 15000, -1600, 4500]), 2150.4, 0);
   });
-  it('NPV X ≈ 12,212.6 and NPV Y ≈ 2,150.4', () => {
-    near(run(1).v, 12212.6, 0);
-    near(run(2).v, 2150.4, 0);
+  it('payback Y = 1.89 years', () => near(run(0).v, 1.89));
+  it('NPV X ≈ 8,288.4 and NPV Y ≈ 1,275.6', () => {
+    near(run(1).v, 8288.4, 0);
+    near(run(2).v, 1275.6, 0);
   });
-  it('capital rationing: PI X 0.58 beats PI Y 0.17', () => {
-    near(run(3).v, 0.58, 2);
+  it('capital rationing: PI X 0.35 beats PI Y 0.09', () => {
+    near(run(3).v, 0.35, 2);
     expect(run(3).inst.decision.correct).toBe('x');
   });
 });

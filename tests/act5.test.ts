@@ -7,12 +7,12 @@ import type { CalcProblem, ClassifyProblem } from '../src/engine/types';
 
 const answerOf = (id: string, params?: unknown) => {
   const p = PROBLEMS[id] as CalcProblem;
-  const inst = p.build(params ?? p.base);
+  const inst = p.build(params ?? (p.real ?? p.base));
   return inst.solve(expectedValues(inst.inputs));
 };
 const callOf = (id: string, params?: unknown) => {
   const p = PROBLEMS[id] as CalcProblem;
-  return p.build(params ?? p.base).decision.correct;
+  return p.build(params ?? (p.real ?? p.base)).decision.correct;
 };
 const near = (a: number, b: number, dp = 2) => expect(a).toBeCloseTo(b, dp);
 

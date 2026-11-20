@@ -53,7 +53,7 @@ export const projectNpv: CalcProblem<NpvParams> = defineCalc<NpvParams>({
   host: 'theo',
   concept: 'npv',
   uses: ['pv-fv'],
-  base: { name: 'Project X', flows: [-21000, 5500, 9000, 30200, -580], r: 12, who: 'theo' },
+  base: { name: 'Project X', flows: [-24000, 6000, 9500, 28000, -900], r: 12, who: 'theo' },
   vary: (rng) => {
     const cost = pickInt(rng, 10, 40, 1) * 1000;
     const n = pickInt(rng, 3, 5);
@@ -857,7 +857,7 @@ export const capitalRationing = defineCalc({
   },
 });
 
-// ---------------------------------------------------------------- boss: two projects (2022 paper, Q4)
+// ---------------------------------------------------------------- boss: two projects (fresh numbers)
 
 export const paybackPeriod = defineCalc({
   kind: 'calc',
@@ -865,7 +865,7 @@ export const paybackPeriod = defineCalc({
   title: 'How fast does it pay back?',
   host: 'theo',
   concept: 'payback',
-  base: { name: 'Project Y', flows: [-12600, 1200, 15000, -1600, 4500], cutoff: 2 },
+  base: { name: 'Project Y', flows: [-15000, 2500, 14000, -2200, 7000], cutoff: 2 },
   vary: (rng) => {
     const cost = pickInt(rng, 10, 30, 1) * 1000;
     // Cash in each year is a share of the cost, so the project always pays back within four years.
@@ -918,7 +918,7 @@ export const piPair = defineCalc({
   title: 'Money for only one',
   host: 'margaux',
   concept: 'profitability-index',
-  base: { x: { cost: 21000, npv: fin.npv(0.12, [-21000, 5500, 9000, 30200, -580]) }, y: { cost: 12600, npv: fin.npv(0.12, [-12600, 1200, 15000, -1600, 4500]) } },
+  base: { x: { cost: 24000, npv: fin.npv(0.12, [-24000, 6000, 9500, 28000, -900]) }, y: { cost: 15000, npv: fin.npv(0.12, [-15000, 2500, 14000, -2200, 7000]) } },
   vary: (rng) => ({ x: { cost: pickInt(rng, 10, 30, 1) * 1000, npv: pickInt(rng, 1, 15, 1) * 1000 }, y: { cost: pickInt(rng, 10, 30, 1) * 1000, npv: pickInt(rng, 1, 15, 1) * 1000 } }),
   build: ({ x, y }) => {
     const pix = x.npv / x.cost;

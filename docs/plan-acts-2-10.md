@@ -382,3 +382,9 @@ Each question has its own answer and is graded by the same engine.
 - **Reveal:** after marking, each question lists the ideas and chapters it combined and the method it needed, even when left blank.
 - **Mock paper:** question titles are hidden while sitting; a 'Combined topics' question is always included.
 - **For each new chapter:** add its problems to the pool automatically (any calc or brief whose ideas are at or below the chapter), and add 1–2 multi-idea problems that pair the new chapter with an earlier one.
+
+## §11 Upgrade: one company, fresh numbers, colour
+- First edition kept at `/v1/` (tag `v1`); the new edition saves under `atelier-noor/save/v2`, copying v1 progress once.
+- `src/content/fresh.ts`: scenarios that mirrored assigned problems now start from fresh numbers; the real figures stay as `real` for tests.
+- `src/engine/company.ts`: a single company file; `CompanyYear.tsx` works a year from it and ends with a "what else moves?" sort. Tests reconcile 300 random versions and check each chapter's question agrees.
+- Dark only; one colour per chapter. Real-company check-ins were left out by choice.

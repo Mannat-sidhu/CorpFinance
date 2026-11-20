@@ -98,7 +98,9 @@ export interface SaveStore {
   clear(): void;
 }
 
-const KEY = 'atelier-noor/save/v1';
+const KEY = 'atelier-noor/save/v2';
+/** The first edition's save. Read once to carry progress over; never written or removed, so /v1/ keeps working. */
+const OLD_KEY = 'atelier-noor/save/v1';
 
 /** Builds holdings for a save written before holdings existed, from the episodes it has played. */
 export type SeedHoldings = (save: SaveData) => HeldItem[];
@@ -107,7 +109,7 @@ export class LocalSaveStore implements SaveStore {
   constructor(private seed?: SeedHoldings) {}
   load() {
     try {
-      const raw = localStorage.getItem(KEY);
+      const raw = localStorage.getItem(KEY) ?? localStorage.getItem(OLD_KEY);
       return raw ? migrate(JSON.parse(raw), this.seed) : null;
     } catch {
       return null;
