@@ -1,5 +1,5 @@
 import { ACTS, CONCEPTS, METHODS, PROBLEMS, PRACTISABLE, isCalc, problemsFor } from '../src/content';
-import { expectedValues } from '../src/engine/grading';
+import { expectedValues, inputOk } from '../src/engine/grading';
 import { mulberry32 } from '../src/engine/rng';
 import type { CalcProblem, ProblemInstance } from '../src/engine/types';
 
@@ -26,6 +26,21 @@ function checkInstance(id: string, inst: ProblemInstance) {
   // Player-facing copy stays independent of the course: no lecture or textbook references.
   expect(text, `${id}: no lecture references`).not.toMatch(/lecture|BMA|exam script/i);
 }
+
+describe('every input accepts its own correct answer', () => {
+  // A cost typed with either sign must be accepted where the input says so; every other input needs its exact sign.
+  for (const p of calcs) {
+    it(`${p.id}: base and 50 variations`, () => {
+      const rng = mulberry32(3);
+      const sets = [p.base, ...Array.from({ length: 50 }, () => p.vary(rng))];
+      for (const params of sets)
+        for (const s of p.build(params).inputs) {
+          expect(inputOk(s, s.expected), `${p.id}.${s.key} accepts ${s.expected}`).toBe(true);
+          if (s.signless) expect(inputOk(s, -s.expected), `${p.id}.${s.key} accepts the other sign`).toBe(true);
+        }
+    });
+  }
+});
 
 describe('every calc problem is internally consistent', () => {
   for (const p of calcs) {

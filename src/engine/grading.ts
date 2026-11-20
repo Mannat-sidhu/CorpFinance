@@ -56,10 +56,12 @@ export function markFormula(correct: string, chosen: string | null, hinted: bool
   return { score: applyHint(ok ? 2 : 0, hinted), max: STEP_MAX, hinted, correct: ok };
 }
 
+/** An input that "accepts either sign" (a cost typed as 31,000 or −31,000) is compared by size, on both sides. */
 const signed = (spec: InputSpec, given: number) => (spec.signless ? Math.abs(given) : given);
+const target = (spec: InputSpec) => (spec.signless ? Math.abs(spec.expected) : spec.expected);
 
 export function inputOk(spec: InputSpec, given: number | null) {
-  return given !== null && withinTolerance(normalise(signed(spec, given), spec.unit, spec.expected), spec.expected, spec.unit);
+  return given !== null && withinTolerance(normalise(signed(spec, given), spec.unit, target(spec)), target(spec), spec.unit);
 }
 
 export function markInputs(specs: InputSpec[], given: Record<string, number | null>, hinted: boolean): StepResult {
@@ -73,7 +75,7 @@ export function playerValues(specs: InputSpec[], given: Record<string, number | 
   const out: Record<string, number> = {};
   for (const s of specs) {
     const g = given[s.key];
-    out[s.key] = g === null || g === undefined ? NaN : normalise(signed(s, g), s.unit, s.expected);
+    out[s.key] = g === null || g === undefined ? NaN : normalise(signed(s, g), s.unit, target(s));
   }
   return out;
 }
