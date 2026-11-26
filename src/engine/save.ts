@@ -1,5 +1,6 @@
 // Save layer. The game talks only to the SaveStore interface, so a cloud store
 // (e.g. Supabase) can replace LocalSaveStore later without touching the rest.
+import type { DrillRecord } from './drills';
 import type { HeldItem } from './holdings';
 import type { PaperAttempt, PaperRecord } from './paper';
 import type { Slip } from './slips';
@@ -73,6 +74,8 @@ export interface SaveData {
   papers: PaperRecord[];
   /** Mixed reviews finished. */
   reviews: ReviewRecord[];
+  /** Question bank: the best result for each question. */
+  drills: Record<string, DrillRecord>;
   /** Story years already settled at a year-end screen. */
   yearsClosed: number[];
   resume: {
@@ -154,6 +157,7 @@ export function freshSave(houseName = 'Atelier Noor', now = Date.now()): SaveDat
     paper: null,
     papers: [],
     reviews: [],
+    drills: {},
     yearsClosed: [],
     resume: null,
     mastery: {},

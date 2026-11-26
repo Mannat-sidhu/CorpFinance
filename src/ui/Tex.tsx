@@ -97,7 +97,7 @@ function parse(src: string, i: number, stop: string | null, key: { n: number }):
         const end = src.indexOf('}', i + 1);
         out.push(
           <span className="tx" key={key.n++}>
-            {src.slice(i + 1, end)}
+            {src.slice(i + 1, end).replace(/\\([%$])/g, '$1')}
           </span>,
         );
         i = end + 1;

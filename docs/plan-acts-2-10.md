@@ -388,3 +388,7 @@ Each question has its own answer and is graded by the same engine.
 - `src/content/fresh.ts`: scenarios that mirrored assigned problems now start from fresh numbers; the real figures stay as `real` for tests.
 - `src/engine/company.ts`: a single company file; `CompanyYear.tsx` works a year from it and ends with a "what else moves?" sort. Tests reconcile 300 random versions and check each chapter's question agrees.
 - Dark only; one colour per chapter. Real-company check-ins were left out by choice.
+
+## §12 Question bank and reading room
+- The syllabus ends at Chapter V; draft Chapters VI–X are gone. Their topics live on as untested notes (`src/content/reading.ts`).
+- Question bank: `homework.ts` (assigned problems, restated) and `mixed-bag.ts` (original, four levels). Answer-only entry; a miss shows the working (`Library.tsx`).

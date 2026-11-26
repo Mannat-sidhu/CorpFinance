@@ -10,6 +10,8 @@ import { Overlays, STAGE_LABEL } from './Overlays';
 import { BossPlayer, ExamPlayer, PracticePlayer, SessionPlayer } from './Play';
 import { ClinicPlayer } from './Clinic';
 import { ExamPaper } from './ExamPaper';
+import { Library } from './Library';
+import { Reading } from './Reading';
 import { CompanyYear } from './CompanyYear';
 import { MixedReview } from './MixedReview';
 import { Notebook } from './Notebook';
@@ -87,6 +89,7 @@ function TopBar() {
           <button type="button" className="ledger-toggle" onClick={() => openLedger(true)}>
             Ledger
           </button>
+          {navItem('Questions', { name: 'library' }, screen.name === 'library')}
           {navItem('Progress', { name: 'progress' }, screen.name === 'progress')}
           {navItem('Notebook', { name: 'notebook' }, screen.name === 'notebook')}
           {navItem('Settings', { name: 'settings' }, screen.name === 'settings')}
@@ -155,6 +158,22 @@ function ActMap() {
             {save.sessions[firstOpen.id] ? 'Clinic' : 'Play'}: {firstOpen.title} →
           </button>
         ) : null}
+      </section>
+
+      <section className="paper-entry bank-entry">
+        <div>
+          <div className="eyebrow">Practice</div>
+          <h2>The question bank</h2>
+          <p className="muted">Every problem-set question, plus a mixed bag that climbs from warm-up to brutal. Type just the answer; a miss shows the working.</p>
+        </div>
+        <span className="row" style={{ flexWrap: 'wrap' }}>
+          <button type="button" className="btn ghost" onClick={() => go({ name: 'library', tab: 'mixed' })}>
+            Mixed bag
+          </button>
+          <button type="button" className="btn" onClick={() => go({ name: 'library' })}>
+            Problem sets
+          </button>
+        </span>
       </section>
 
       <section className="paper-entry company-entry">
@@ -330,6 +349,17 @@ function ActMap() {
           );
         })}
       </div>
+
+      <section className="paper-entry">
+        <div>
+          <div className="eyebrow">Just for interest</div>
+          <h2>The reading room</h2>
+          <p className="muted">Debt or equity, the cost of capital, valuing a business, dividends and mergers, in plain words. No marks.</p>
+        </div>
+        <button type="button" className="btn ghost" onClick={() => go({ name: 'reading' })}>
+          Have a read
+        </button>
+      </section>
 
       <h2 className="section-title">The cast</h2>
       <Cast />
@@ -560,6 +590,8 @@ export function App() {
         {screen.name === 'notebook' && <Notebook />}
         {screen.name === 'paper' && <ExamPaper />}
         {screen.name === 'company' && <CompanyYear />}
+        {screen.name === 'library' && <Library key={`${screen.tab}-${screen.act}`} tab={screen.tab} act={screen.act} />}
+        {screen.name === 'reading' && <Reading />}
         {screen.name === 'mixed' && <MixedReview key={screen.upTo} upTo={screen.upTo} />}
         {screen.name === 'clinic' && <ClinicPlayer sessionId={screen.sessionId} />}
         {screen.name === 'settings' && <Settings />}

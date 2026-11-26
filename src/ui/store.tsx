@@ -20,6 +20,8 @@ export type Screen =
   | { name: 'paper' }
   | { name: 'mixed'; upTo: number }
   | { name: 'company' }
+  | { name: 'library'; tab?: 'homework' | 'mixed'; act?: number }
+  | { name: 'reading' }
   | { name: 'clinic'; sessionId: string }
   | { name: 'practice'; concept: ConceptId }
   | { name: 'progress' }

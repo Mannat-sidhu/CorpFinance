@@ -2875,3 +2875,43 @@ body {
 }
 .company-panel summary { cursor: pointer; list-style: none; }
 .company-panel summary::-webkit-details-marker { display: none; }
+
+/* ---------------------------------------------------------------- question bank and reading room */
+.drill-tabs { display: flex; gap: 8px; margin: 0 0 12px; }
+.drill-tabs button { flex: 1; padding: 10px; border-radius: 999px; border: 1px solid var(--rule-strong); background: transparent; cursor: pointer; }
+.drill-tabs button.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); font-weight: 600; }
+.drill-group h2 { font-size: 20px; color: var(--ch); margin: 26px 0 10px; }
+.drill-group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.drill-group li button { width: 100%; display: flex; justify-content: space-between; gap: 12px; align-items: center; text-align: left; padding: 12px 14px; background: var(--paper-raised); border: 1px solid var(--rule); border-left: 4px solid var(--ch); border-radius: 10px; cursor: pointer; }
+.drill-group li button:hover { border-color: var(--ch); }
+.drill-ref { display: inline-block; min-width: 52px; color: var(--ink-3); font-size: 13px; }
+.drill-state { font-size: 13px; color: var(--ink-3); white-space: nowrap; }
+.drill-state.full { color: var(--good); font-weight: 650; }
+.drill-stem { font-family: var(--serif); font-size: 18px; }
+.drill-table { overflow-x: auto; margin: 0 0 16px; }
+.drill-table table { border-collapse: collapse; font-size: 14px; }
+.drill-table th, .drill-table td { border: 1px solid var(--rule); padding: 6px 12px; text-align: right; white-space: nowrap; }
+.drill-table th:first-child { text-align: left; }
+.drill-part { background: var(--paper-raised); border: 1px solid var(--rule); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; }
+.drill-part.right { border-color: var(--good); background: linear-gradient(var(--good-soft), var(--good-soft)), var(--paper-raised); }
+.drill-part.wrong { border-color: var(--bad); background: linear-gradient(var(--bad-soft), var(--bad-soft)), var(--paper-raised); }
+.drill-ask { margin-bottom: 10px; }
+.drill-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.drill-row .text-input { width: 180px; max-width: 100%; }
+.drill-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.drill-opt { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--rule-strong); background: var(--paper); cursor: pointer; }
+.drill-opt:disabled { cursor: default; }
+.drill-opt.on { border-color: var(--accent); background: var(--accent-soft); }
+.drill-opt.key { border-color: var(--good); box-shadow: 0 0 0 1px var(--good); }
+.drill-say { width: 100%; max-width: 100%; margin-bottom: 10px; resize: vertical; }
+.drill-verdict { margin: 12px 0 8px; font-weight: 650; cursor: default; }
+.right .drill-verdict { color: var(--good); cursor: pointer; }
+.wrong .drill-verdict { color: var(--bad); }
+.drill-why { color: var(--ink-2); font-size: 14px; }
+.drill-part .working { overflow-x: auto; }
+.drill-score { font-family: var(--serif); font-size: 22px; color: var(--gold); }
+.note { border: 1px solid var(--rule); border-left: 4px solid var(--ch); border-radius: 12px; background: var(--paper-raised); padding: 14px 18px; margin-bottom: 12px; }
+.note summary { cursor: pointer; display: grid; gap: 2px; }
+.note-title { font-family: var(--serif); font-size: 20px; color: var(--ch); }
+.note h3 { font-size: 17px; margin: 16px 0 6px; }
+.note .working { overflow-x: auto; }

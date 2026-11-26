@@ -562,7 +562,7 @@ export function BossPlayer({ actNumber }: { actNumber: number }) {
           <Bubble
             beat={{
               who: 'margaux',
-              text: 'Homework. Do these from your problem set on paper, every step written out, just like you did here. They’re the real test.',
+              text: 'Homework. Work these on paper, every step written out, just like you did here, then check your answers. They’re the real test.',
             }}
           />
           <ul>
@@ -573,6 +573,9 @@ export function BossPlayer({ actNumber }: { actNumber: number }) {
               </li>
             ))}
           </ul>
+          <button type="button" className="btn" onClick={() => go({ name: 'library', act: actNumber })}>
+            Check these in the question bank →
+          </button>
         </section>
         <div className="scene-controls">
           <button type="button" className="btn ghost" onClick={() => go({ name: 'map' })}>
