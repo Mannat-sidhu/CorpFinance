@@ -22,6 +22,7 @@ export type Screen =
   | { name: 'company' }
   | { name: 'library'; tab?: 'homework' | 'mixed'; act?: number }
   | { name: 'reading' }
+  | { name: 'learn'; concept?: ConceptId }
   | { name: 'clinic'; sessionId: string }
   | { name: 'practice'; concept: ConceptId }
   | { name: 'progress' }
@@ -114,7 +115,9 @@ export function GameProvider({ children }: { children: ReactNode }) {
             ? screen.upTo
             : screen.name === 'practice'
               ? CONCEPTS[screen.concept]?.act
-              : undefined;
+              : screen.name === 'learn' && screen.concept
+                ? CONCEPTS[screen.concept]?.act
+                : undefined;
     if (act) root.dataset.chapter = String(act);
     else delete root.dataset.chapter;
   }, [screen]);

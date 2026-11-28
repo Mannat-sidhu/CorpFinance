@@ -3,6 +3,7 @@ import { Fragment, type ReactNode } from 'react';
 
 const SYMBOLS: Record<string, string> = {
   times: '×',
+  div: '÷',
   cdot: '·',
   approx: '≈',
   infty: '∞',

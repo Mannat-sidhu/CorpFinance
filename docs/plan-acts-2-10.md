@@ -369,7 +369,7 @@ Each question has its own answer and is graded by the same engine.
 - **Source note:** Lecture 6 covers the whole of the planned Chapter V (returns through market efficiency) and CAPM, so Chapter V is four episodes: *Where the surplus should go* (returns, risk premium, SD), *Don't put it all in silk* (covariance, portfolios, diversification), *The price of risk* (beta, CAPM), *The right mix* (market plus risk-free, efficient portfolios, market efficiency, and a match-and-choose round on the real surplus).
 - **Boss:** *The investment committee*: the Ch8 P9 CAPM numbers (rf 4%, rm 12%), P24's portfolio, the slides' 10%/15% mix, and a written answer. **Exam room:** beta from five years of data into CAPM; a risk budget in the market plus bills.
 - **No new cast.** Rupert, Idris, Céline, Theo and Aoife carry it.
-- **Not on the formula sheet:** none of the Chapter V formulas is among the seven provided. Every lesson says so.
+- **Not on the formula sheet:** none of the Chapter V formulas is among the seven provided. Every lesson says so. *Superseded:* the 24 October sheet adds (h) expected return, (i) and (j) variance, (k) two-stock portfolio variance.
 - **Mock paper:** now five topics; each sitting draws four.
 - **Gaps:** Ch7 P11 (variance of two stocks from monthly data) and P18 (the safest portfolio with a stock you can't sell) have no dedicated problem; P11 is the same calculation as `stock-sd` and `two-stock-cov`. Ch8 P2(b) (which action gives the safest portfolio) is covered by `portfolio-beta`'s explanation.
 - **Lecture 7 and later:** still to come. When it arrives, add the next chapter the same way.

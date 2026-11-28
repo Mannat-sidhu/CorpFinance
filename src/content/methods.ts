@@ -1,8 +1,8 @@
 // The formula sheet, plus the named methods built from it.
 import type { Character, CharacterId, Method } from '../engine/types';
 
-/** The seven formulas on the FIN40940 formula sheet, exactly as provided. */
-export const FORMULA_SHEET: { letter: string; name: string; tex: string }[] = [
+/** The eleven formulas on the FIN40940 formula sheet (24 October version). */
+export const FORMULA_SHEET: { letter: string; name: string; tex: string; note?: string }[] = [
   { letter: 'a', name: 'Present value of level perpetuity', tex: 'PV = \\frac{C}{r}' },
   { letter: 'b', name: 'Present value of growing perpetuity', tex: 'PV = \\frac{C}{r - g}' },
   { letter: 'c', name: 'Present value of level annuity', tex: 'PV = \\frac{C}{r}\\left(1 - \\frac{1}{(1 + r)^{T}}\\right)' },
@@ -18,6 +18,19 @@ export const FORMULA_SHEET: { letter: string; name: string; tex: string }[] = [
     tex: 'PV = \\frac{C}{r}\\left(1 - \\frac{1}{(1 + r)^{T}}\\right) + \\frac{F}{(1 + r)^{T}}',
   },
   { letter: 'g', name: 'Real versus nominal rate', tex: '1 + r_{real} = \\frac{1 + r_{nominal}}{1 + inflation}' },
+  {
+    letter: 'h',
+    name: 'Expected rate of return',
+    tex: 'E[R] = \\sum_{i=1}^{n} P_{i}\\,R_{i}',
+    note: 'The printed sheet shows Σ P(Rᵢ). Multiply each probability by its return, as here.',
+  },
+  { letter: 'i', name: 'Variance (from probabilities)', tex: '\\sigma_{R}^{2} = \\sum_{i=1}^{n} P(R_{i}) \\cdot (R_{i} - E[R])^{2}' },
+  { letter: 'j', name: 'Variance (from past returns)', tex: 'Var(R) = \\frac{1}{n}\\sum_{i=1}^{n} (R_{i} - \\bar{R})^{2}' },
+  {
+    letter: 'k',
+    name: 'Two-stock portfolio variance',
+    tex: '\\sigma_{p}^{2} = w_{1}^{2}\\sigma_{1}^{2} + w_{2}^{2}\\sigma_{2}^{2} + 2w_{1}w_{2}\\rho_{12}\\sigma_{1}\\sigma_{2}',
+  },
 ];
 
 export const METHODS: Record<string, Method> = {
@@ -121,12 +134,12 @@ export const METHODS: Record<string, Method> = {
   },
   'holding-return': { id: 'holding-return', name: 'Return: capital gain plus dividend yield', tex: 'R = \\frac{P_{1} - P_{0} + D}{P_{0}}' },
   'risk-premium': { id: 'risk-premium', name: 'Risk premium: risky return − risk-free return', tex: '\\text{premium} = R_{risky} - R_{f}' },
-  'var-past': { id: 'var-past', name: 'Variance of past returns: average squared distance from the mean', tex: '\\sigma^{2} = \\frac{1}{n}\\sum (R_{t} - \\bar{R})^{2}' },
-  'var-forecast': { id: 'var-forecast', name: 'Variance of a forecast: probability-weighted squared distances', tex: '\\sigma^{2} = \\sum p_{i}(R_{i} - E[R])^{2}' },
-  'exp-forecast': { id: 'exp-forecast', name: 'Expected return: probability-weighted average', tex: 'E[R] = \\sum p_{i}R_{i}' },
+  'var-past': { id: 'var-past', name: 'Variance of past returns: average squared distance from the mean', tex: '\\sigma^{2} = \\frac{1}{n}\\sum (R_{t} - \\bar{R})^{2}', sheet: 'j' },
+  'var-forecast': { id: 'var-forecast', name: 'Variance of a forecast: probability-weighted squared distances', tex: '\\sigma^{2} = \\sum p_{i}(R_{i} - E[R])^{2}', sheet: 'i' },
+  'exp-forecast': { id: 'exp-forecast', name: 'Expected return: probability-weighted average', tex: 'E[R] = \\sum p_{i}R_{i}', sheet: 'h' },
   covariance: { id: 'covariance', name: 'Covariance: average product of the two deviations', tex: '\\text{Cov}(A,B) = \\frac{1}{n}\\sum (R_{A} - \\bar{R}_{A})(R_{B} - \\bar{R}_{B})' },
   correlation: { id: 'correlation', name: 'Correlation: covariance ÷ both SDs', tex: '\\rho_{AB} = \\frac{\\text{Cov}(A,B)}{\\sigma_{A}\\sigma_{B}}' },
-  'portfolio-sd': { id: 'portfolio-sd', name: 'Two-stock portfolio risk', tex: '\\sigma_{p}^{2} = w_{1}^{2}\\sigma_{1}^{2} + w_{2}^{2}\\sigma_{2}^{2} + 2w_{1}w_{2}\\rho\\sigma_{1}\\sigma_{2}' },
+  'portfolio-sd': { id: 'portfolio-sd', name: 'Two-stock portfolio risk', tex: '\\sigma_{p}^{2} = w_{1}^{2}\\sigma_{1}^{2} + w_{2}^{2}\\sigma_{2}^{2} + 2w_{1}w_{2}\\rho\\sigma_{1}\\sigma_{2}', sheet: 'k' },
   'portfolio-return': { id: 'portfolio-return', name: 'Portfolio return: weighted average', tex: 'E[R_{p}] = w_{1}E[R_{1}] + w_{2}E[R_{2}]' },
   beta: { id: 'beta', name: 'Beta: slope of the stock’s returns on the market’s', tex: '\\beta = \\frac{\\text{Cov}(R_{i}, R_{m})}{\\text{Var}(R_{m})}' },
   'portfolio-beta': { id: 'portfolio-beta', name: 'Portfolio beta: weighted average of betas', tex: '\\beta_{p} = \\sum w_{i}\\beta_{i}' },

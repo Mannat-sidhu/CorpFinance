@@ -1,5 +1,5 @@
 // Chapter V lessons: risk and return (Lecture 6, BMA Ch7–8). Margaux's voice; no lecture references.
-// None of these formulas is on the exam formula sheet, so each says so.
+// Expected return, both variances and two-stock variance are on the formula sheet; the rest say they are not.
 import type { Concept } from '../engine/types';
 
 const c = (x: Omit<Concept, 'act'>): Concept => ({ act: 5, ...x });
@@ -56,7 +56,8 @@ export const ACT5_CONCEPTS: Concept[] = [
       ],
       formula: {
         tex: '\\sigma^{2} = \\frac{1}{n}\\sum (R_{t} - \\bar{R})^{2} \\qquad \\sigma^{2} = \\sum p_{i}\\,(R_{i} - E[R])^{2}',
-        where: [LEARN, 'The first is from past data, the second from probabilities'],
+        onSheet: true,
+        where: ['The first is from past data, the second from probabilities'],
       },
       example: {
         prompt: 'A forecast: boom (30%) returns +25%, normal (40%) +10%, recession (30%) −5%.',
@@ -97,7 +98,8 @@ export const ACT5_CONCEPTS: Concept[] = [
       ],
       formula: {
         tex: 'E[R_{p}] = w_{1}E[R_{1}] + w_{2}E[R_{2}] \\qquad \\sigma_{p}^{2} = w_{1}^{2}\\sigma_{1}^{2} + w_{2}^{2}\\sigma_{2}^{2} + 2w_{1}w_{2}\\rho_{12}\\sigma_{1}\\sigma_{2}',
-        where: [LEARN, 'w₂ = 1 − w₁'],
+        onSheet: true,
+        where: ['The variance is on the sheet; learn the return formula', 'w₂ = 1 − w₁'],
       },
       example: {
         prompt: '60% in a stock with SD 10% and 40% in one with SD 20%. Correlation 0.5.',

@@ -5,6 +5,8 @@ import { conceptState, stageOf } from '../engine/mastery';
 import type { Concept, Stage } from '../engine/types';
 import { useGame } from './store';
 import { Chat } from './Chat';
+import { SHEET_IDEA } from '../content/guide';
+import { GuideBody } from './Guide';
 import { Tex } from './Tex';
 import { Diagram } from './Timeline';
 
@@ -87,10 +89,14 @@ export function LessonCard({ concept }: { concept: Concept }) {
 }
 
 /** Full lesson for revision: Margaux's explanation, then the card. */
-export function LessonView({ concept }: { concept: Concept }) {
+export function LessonView({ concept, explain }: { concept: Concept; explain?: boolean }) {
   return (
     <article className="lesson">
       <Chat beats={concept.lesson.plain.map((text) => ({ who: 'margaux' as const, text }))} />
+      <details className="guide-more" open={explain} key={concept.id}>
+        <summary>Explain it from the beginning</summary>
+        <GuideBody id={concept.id} />
+      </details>
       <LessonCard concept={concept} />
     </article>
   );
@@ -104,7 +110,7 @@ function LessonOverlay() {
   return (
     <Overlay onClose={() => openLesson(null)} center label={c.name}>
       <div className="sheet-head">
-        <span className={`stage ${stage}`}>{STAGE_LABEL[stage]}</span>
+        {stage === 'locked' ? <span /> : <span className={`stage ${stage}`}>{STAGE_LABEL[stage]}</span>}
         <div className="row">
           {PRACTISABLE.includes(c.id) && stage !== 'locked' && (
             <button
@@ -123,7 +129,7 @@ function LessonOverlay() {
           </button>
         </div>
       </div>
-      <LessonView concept={c} />
+      <LessonView concept={c} explain />
     </Overlay>
   );
 }
@@ -177,8 +183,10 @@ function LedgerDrawer() {
 }
 
 function FormulaSheetOverlay() {
-  const { overlays, openFormulas } = useGame();
+  const { overlays, openFormulas, openLesson, screen } = useGame();
   if (!overlays.formulas) return null;
+  // Under test conditions the sheet is all you get.
+  const explain = !['paper', 'exam', 'boss', 'mixed'].includes(screen.name);
   return (
     <Overlay onClose={() => openFormulas(false)} center label="Formula sheet">
       <div className="sheet-head">
@@ -190,7 +198,7 @@ function FormulaSheetOverlay() {
         </button>
       </div>
       <p className="muted" style={{ fontSize: 13 }}>
-        The seven formulas you get. Everything else, you build from these.
+        The eleven formulas you get. Everything else, you build from these.
       </p>
       <div className="formula-sheet">
         <ol>
@@ -201,6 +209,19 @@ function FormulaSheetOverlay() {
                 {f.name}
               </div>
               <Tex>{f.tex}</Tex>
+              {f.note && <p className="muted fnote">{f.note}</p>}
+              {explain && (
+                <button
+                  type="button"
+                  className="link explain-link"
+                  onClick={() => {
+                    openFormulas(false);
+                    openLesson(SHEET_IDEA[f.letter]);
+                  }}
+                >
+                  What does this mean?
+                </button>
+              )}
             </li>
           ))}
         </ol>

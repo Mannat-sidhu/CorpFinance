@@ -12,6 +12,7 @@ import { ClinicPlayer } from './Clinic';
 import { ExamPaper } from './ExamPaper';
 import { Library } from './Library';
 import { Reading } from './Reading';
+import { Learn } from './Guide';
 import { CompanyYear } from './CompanyYear';
 import { MixedReview } from './MixedReview';
 import { Notebook } from './Notebook';
@@ -89,6 +90,7 @@ function TopBar() {
           <button type="button" className="ledger-toggle" onClick={() => openLedger(true)}>
             Ledger
           </button>
+          {navItem('Learn', { name: 'learn' }, screen.name === 'learn')}
           {navItem('Questions', { name: 'library' }, screen.name === 'library')}
           {navItem('Progress', { name: 'progress' }, screen.name === 'progress')}
           {navItem('Notebook', { name: 'notebook' }, screen.name === 'notebook')}
@@ -158,6 +160,17 @@ function ActMap() {
             {save.sessions[firstOpen.id] ? 'Clinic' : 'Play'}: {firstOpen.title} →
           </button>
         ) : null}
+      </section>
+
+      <section className="paper-entry">
+        <div>
+          <div className="eyebrow">New to this?</div>
+          <h2>Learn the ideas</h2>
+          <p className="muted">Every idea from the beginning: what it is for, what the letters mean, why the formula works, and a check for yourself.</p>
+        </div>
+        <button type="button" className="btn" onClick={() => go({ name: 'learn' })}>
+          Start learning
+        </button>
       </section>
 
       <section className="paper-entry bank-entry">
@@ -592,6 +605,7 @@ export function App() {
         {screen.name === 'company' && <CompanyYear />}
         {screen.name === 'library' && <Library key={`${screen.tab}-${screen.act}`} tab={screen.tab} act={screen.act} />}
         {screen.name === 'reading' && <Reading />}
+        {screen.name === 'learn' && <Learn key={screen.concept ?? 'all'} concept={screen.concept} />}
         {screen.name === 'mixed' && <MixedReview key={screen.upTo} upTo={screen.upTo} />}
         {screen.name === 'clinic' && <ClinicPlayer sessionId={screen.sessionId} />}
         {screen.name === 'settings' && <Settings />}
