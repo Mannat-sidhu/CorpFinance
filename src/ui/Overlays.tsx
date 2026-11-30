@@ -11,7 +11,7 @@ import { Tex } from './Tex';
 import { Diagram } from './Timeline';
 
 export const STAGE_LABEL: Record<Stage, string> = {
-  locked: 'Locked',
+  locked: 'Not yet met',
   new: 'New',
   practising: 'Practising',
   common: 'Common knowledge',
@@ -112,7 +112,7 @@ function LessonOverlay() {
       <div className="sheet-head">
         {stage === 'locked' ? <span /> : <span className={`stage ${stage}`}>{STAGE_LABEL[stage]}</span>}
         <div className="row">
-          {PRACTISABLE.includes(c.id) && stage !== 'locked' && (
+          {PRACTISABLE.includes(c.id) && (
             <button
               type="button"
               className="btn small"
@@ -140,7 +140,7 @@ export function Ledger() {
   return (
     <div className="ledger">
       <h2>The ledger</h2>
-      <p className="stage-legend">Everything you’ve picked up. Tap one to brush up or practise.</p>
+      <p className="stage-legend">Every idea in the course. Tap one to read it or practise.</p>
       {acts.map((a) => (
         <div className="act-group" key={a.number}>
           <div className="eyebrow">
@@ -152,8 +152,8 @@ export function Ledger() {
               const st = conceptState(save, id);
               return (
                 <li key={id}>
-                  <button type="button" disabled={st.stage === 'locked'} onClick={() => openLesson(id)}>
-                    <span className="cname">{st.stage === 'locked' ? c.name : c.name}</span>
+                  <button type="button" onClick={() => openLesson(id)}>
+                    <span className="cname">{c.name}</span>
                     <span className={`stage ${st.stage}`}>{STAGE_LABEL[st.stage]}</span>
                   </button>
                 </li>

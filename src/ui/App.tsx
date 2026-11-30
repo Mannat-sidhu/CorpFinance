@@ -146,11 +146,20 @@ function ActMap() {
   const firstOpen = ACTS.filter((a) => !a.draft)
     .flatMap((a) => a.sessions)
     .find((s) => !isCleared(save.sessions[s.id]));
+  // The learner's place: a half-played episode, else the first one not yet cleared, else the first boss not yet beaten.
+  const hereId = resume?.session.id ?? firstOpen?.id;
+  const hereBoss = hereId ? undefined : ACTS.find((a) => a.boss && !save.bosses[a.number])?.number;
+  const here = hereId ? findSession(hereId) : null;
   return (
     <>
       <section className="hero">
         <h1>{save.houseName}</h1>
         <p>From one spare room to a takeover target. Every decision moves the house’s value. Make it climb.</p>
+        {here && (
+          <p className="here-line">
+            You’re on Chapter {here.act.numeral}, episode {here.index + 1}. Every level is open.
+          </p>
+        )}
         {resume ? (
           <button type="button" className="btn big" onClick={() => go({ name: 'play', sessionId: resume.session.id })}>
             Carry on: {resume.session.title} →
@@ -211,15 +220,10 @@ function ActMap() {
           </p>
         </div>
         <span className="row" style={{ flexWrap: 'wrap' }}>
-          {(() => {
-            // The latest chapter with a boss beaten, from Chapter II.
-            const upTo = ACTS.filter((a) => !a.draft && a.number >= 2 && save.bosses[a.number]).map((a) => a.number).pop();
-            return upTo ? (
-              <button type="button" className="btn ghost" onClick={() => go({ name: 'mixed', upTo })} title="Questions from every chapter so far, shuffled and unlabelled">
-                Mixed review
-              </button>
-            ) : null;
-          })()}
+          {/* Up to the chapter the learner has reached (Chapter II at the earliest). */}
+          <button type="button" className="btn ghost" onClick={() => go({ name: 'mixed', upTo: Math.max(2, here?.act.number ?? ACTS.length) })} title="Questions from every chapter so far, shuffled and unlabelled">
+            Mixed review
+          </button>
           <button type="button" className="btn" onClick={() => go({ name: 'paper' })}>
             {save.paper ? 'Carry on with the paper' : 'Sit a mock paper'}
           </button>
@@ -230,7 +234,6 @@ function ActMap() {
         {ACTS.map((act) => {
           const { done, total } = actProgress(act, save.sessions);
           const open = !act.draft;
-          const bossOpen = open && act.boss && done === total;
           if (!open)
             return (
               <article key={act.number} className="chapter locked">
@@ -257,25 +260,22 @@ function ActMap() {
               <ol className="path">
                 {act.sessions.map((s, i) => {
                   const rec = save.sessions[s.id];
-                  const prevAct = ACTS[act.number - 2];
-                  const chapterOpen = !prevAct || prevAct.draft || prevAct.sessions.every((x) => isCleared(save.sessions[x.id]));
-                  const unlocked = (i === 0 ? chapterOpen : isCleared(save.sessions[act.sessions[i - 1].id])) || !!rec;
                   const needsClinic = !!rec && !isCleared(rec);
-                  const current = (unlocked && !rec) || needsClinic;
+                  const current = s.id === hereId;
                   return (
-                    <li key={s.id} className={`node${rec && !needsClinic ? ' done' : ''}${current ? ' current' : ''}${!unlocked ? ' locked' : ''}${needsClinic ? ' clinic' : ''}`}>
+                    <li key={s.id} className={`node${rec && !needsClinic ? ' done' : ''}${current ? ' current' : ''}${needsClinic ? ' clinic' : ''}`}>
                       <button
                         type="button"
                         className="node-dot"
-                        disabled={!unlocked}
                         onClick={() => go(needsClinic ? { name: 'clinic', sessionId: s.id } : { name: 'play', sessionId: s.id })}
                         aria-label={needsClinic ? `Clinic for episode ${i + 1}: ${s.title}` : `${rec ? 'Replay' : 'Play'} episode ${i + 1}: ${s.title}`}
                       >
-                        {needsClinic ? '+' : rec ? '✓' : unlocked ? i + 1 : '🔒'}
+                        {needsClinic ? '+' : rec ? '✓' : i + 1}
                       </button>
+                      {current && <div className="here-tag">You are here</div>}
                       <div className="node-title">{s.title}</div>
                       <div className="node-sub">{needsClinic ? 'Margaux wants a word.' : rec ? <Stars n={starsFor(rec.score, rec.max)} /> : s.blurb}</div>
-                      {unlocked && !rec && (
+                      {!rec && (
                         <button type="button" className="link test-out" onClick={() => go({ name: 'play', sessionId: s.id, testOut: true })} title="Skip the story and lessons and go straight to the questions">
                           Skip to the test
                         </button>
@@ -284,16 +284,16 @@ function ActMap() {
                   );
                 })}
                 {act.boss && (
-                  <li className={`node boss${save.bosses[act.number] ? ' done' : ''}${bossOpen && !save.bosses[act.number] ? ' current' : ''}${!bossOpen ? ' locked' : ''}`}>
+                  <li className={`node boss${save.bosses[act.number] ? ' done' : ''}${hereBoss === act.number ? ' current' : ''}`}>
                     <button
                       type="button"
                       className="node-dot"
-                      disabled={!bossOpen}
                       onClick={() => go({ name: 'boss', act: act.number })}
                       aria-label={`Boss level: ${act.boss.title}`}
                     >
-                      {bossOpen ? '♛' : '🔒'}
+                      ♛
                     </button>
+                    {hereBoss === act.number && <div className="here-tag">You are here</div>}
                     <div className="node-title">Boss: {act.boss.title}</div>
                     <div className="node-sub">
                       {save.bosses[act.number] ? (
@@ -306,17 +306,15 @@ function ActMap() {
                 )}
                 {act.boss && (() => {
                   const closed = save.yearsClosed.includes(act.number);
-                  const ready = !!save.bosses[act.number] && (act.number === 1 || save.yearsClosed.includes(act.number - 1));
                   return (
-                    <li className={`node yearend${closed ? ' done' : ''}${ready && !closed ? ' current' : ''}${!ready && !closed ? ' locked' : ''}`}>
+                    <li className={`node yearend${closed ? ' done' : ''}`}>
                       <button
                         type="button"
                         className="node-dot"
-                        disabled={!ready && !closed}
                         onClick={() => go({ name: 'yearend', act: act.number })}
                         aria-label={`Year ${act.number} end`}
                       >
-                        {closed ? '✓' : ready ? '€' : '🔒'}
+                        {closed ? '✓' : '€'}
                       </button>
                       <div className="node-title">Year {act.number} end</div>
                       <div className="node-sub">{closed ? 'Books closed.' : 'Cash in, cash out, and a little luck.'}</div>
@@ -324,12 +322,11 @@ function ActMap() {
                   );
                 })()}
                 {act.number >= 2 && act.boss && (() => {
-                  const open = !!save.bosses[act.number];
                   const last = save.reviews.filter((r) => r.upTo === act.number).slice(-1)[0];
                   return (
-                    <li className={`node mixed${last ? ' done' : ''}${open && !last ? ' current' : ''}${!open ? ' locked' : ''}`}>
-                      <button type="button" className="node-dot" disabled={!open} onClick={() => go({ name: 'mixed', upTo: act.number })} aria-label={`Mixed review, chapters I to ${act.numeral}`}>
-                        {open ? '⇄' : '🔒'}
+                    <li className={`node mixed${last ? ' done' : ''}`}>
+                      <button type="button" className="node-dot" onClick={() => go({ name: 'mixed', upTo: act.number })} aria-label={`Mixed review, chapters I to ${act.numeral}`}>
+                        ⇄
                       </button>
                       <div className="node-title">Mixed review</div>
                       <div className="node-sub">{last ? <Stars n={starsFor(last.score, last.max)} /> : `Chapters I–${act.numeral}, shuffled and unlabelled.`}</div>
@@ -337,15 +334,14 @@ function ActMap() {
                   );
                 })()}
                 {act.exam && (
-                  <li className={`node exam${save.exams[act.number] ? ' done' : ''}${save.bosses[act.number] && !save.exams[act.number] ? ' current' : ''}${!save.bosses[act.number] ? ' locked' : ''}`}>
+                  <li className={`node exam${save.exams[act.number] ? ' done' : ''}`}>
                     <button
                       type="button"
                       className="node-dot"
-                      disabled={!save.bosses[act.number]}
                       onClick={() => go({ name: 'exam', act: act.number })}
                       aria-label="Exam room"
                     >
-                      {save.bosses[act.number] ? '✎' : '🔒'}
+                      ✎
                     </button>
                     <div className="node-title">Exam room</div>
                     <div className="node-sub">

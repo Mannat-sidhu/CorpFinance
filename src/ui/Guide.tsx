@@ -1,7 +1,6 @@
 // The theory, from zero: the shared explanation block and the Learn screen.
 import { ACTS, CONCEPTS, PRACTISABLE } from '../content';
 import { GUIDES, PRIMER } from '../content/guide';
-import { stageOf } from '../engine/mastery';
 import type { ConceptId } from '../engine/types';
 import { LessonCard } from './Overlays';
 import { useGame } from './store';
@@ -54,7 +53,7 @@ export function GuideBody({ id }: { id: ConceptId }) {
 }
 
 export function Learn({ concept }: { concept?: ConceptId }) {
-  const { go, save } = useGame();
+  const { go } = useGame();
   const order = ACTS.flatMap((a) => a.concepts);
 
   if (concept && CONCEPTS[concept]) {
@@ -84,7 +83,7 @@ export function Learn({ concept }: { concept?: ConceptId }) {
               Next idea →
             </button>
           )}
-          {PRACTISABLE.includes(concept) && stageOf(save, concept) !== 'locked' && (
+          {PRACTISABLE.includes(concept) && (
             <button type="button" className="btn ghost" onClick={() => go({ name: 'practice', concept })}>
               Practise this
             </button>

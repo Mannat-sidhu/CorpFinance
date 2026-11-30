@@ -261,7 +261,8 @@ export function SessionPlayer({ sessionId, testOut = false }: { sessionId: strin
   const max = Object.values(done).reduce((s, d) => s + d.max, 0);
 
   useEffect(() => {
-    if (!finished) setSave((s) => ({ ...s, resume: { sessionId, part, score, max, startValue, weak, done, testOut } }));
+    // Opening an episode and leaving straight away keeps the learner’s earlier place.
+    if (!finished && (part > 0 || resume)) setSave((s) => ({ ...s, resume: { sessionId, part, score, max, startValue, weak, done, testOut } }));
   }, [part, done, finished, sessionId, startValue, setSave, score, max, weak, testOut]);
 
   // Testing out still means the ideas have been met, so they start at New and can level up.
@@ -281,7 +282,7 @@ export function SessionPlayer({ sessionId, testOut = false }: { sessionId: strin
     setSave((s) =>
       bumpStreak({
         ...s,
-        resume: null,
+        resume: s.resume?.sessionId === sessionId ? null : s.resume,
         sessionsPlayed: s.sessionsPlayed + 1,
         sessions: { ...s.sessions, [sessionId]: { at: Date.now(), score, max, cleared, weak: cleared ? undefined : weak } },
       }),
@@ -366,7 +367,7 @@ export function SessionPlayer({ sessionId, testOut = false }: { sessionId: strin
                   mood: 'worried',
                   text: `${score} of ${max}. That’s under ${Math.round(CLEAR_AT * 100)}%, and I’d rather you were sure than quick. ${
                     weak.length ? `Shaky: ${weak.slice(0, 3).map((c) => CONCEPTS[c]?.name.toLowerCase()).join(', ')}. ` : ''
-                  }A short clinic, then you’re on to the next episode.`,
+                  }A short clinic will firm those up.`,
                 }}
               />
             )}

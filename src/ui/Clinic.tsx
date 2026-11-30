@@ -1,4 +1,4 @@
-// Margaux's clinic: fresh questions on the ideas an episode left shaky. Clearing it unlocks the next episode.
+// Margaux's clinic: fresh questions on the ideas an episode left shaky. Clearing it marks the episode done.
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { CONCEPTS, PRACTISABLE, PROBLEMS, findSession, isCalc, problemsFor } from '../content';
 import { CLEAR_AT } from '../engine/save';
