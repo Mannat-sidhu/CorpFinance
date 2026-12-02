@@ -165,18 +165,4 @@ export const ACT4_CONCEPTS: Concept[] = [
       traps: ['Fully depreciated means book value 0, so the whole price is taxed.', 'Salvage arrives in the final year, with the last operating cash flow.'],
     },
   }),
-  c({
-    id: 'profitability-index',
-    name: 'Capital rationing and the profitability index',
-    summary: 'With a limited budget, rank projects by NPV per euro invested: PI = NPV ÷ investment.',
-    lesson: {
-      plain: [
-        'Sometimes there isn’t enough money for every positive-NPV project. Then you want the most NPV for the budget you have.',
-        'The profitability index measures NPV per euro of investment: PI = NPV ÷ investment.',
-        'Rank projects by PI and fund from the top until the money runs out. Two small high-PI projects can beat one big project with a higher NPV.',
-      ],
-      formula: { tex: 'PI = \\frac{NPV}{\\text{investment}}' },
-      traps: ['Without a budget limit, just take every positive-NPV project.', 'PI ranks projects; it doesn’t replace NPV.'],
-    },
-  }),
 ];

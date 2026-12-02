@@ -1,17 +1,6 @@
 import type { Guide } from './types';
 
 export const GUIDE_3: Record<string, Guide> = {
-  'stock-basics': {
-    question: 'What do you own when you own a share?',
-    story: [
-      'Split a company into 1,000 equal pieces. Own 10 and you own 1% of it: 1% of what is left after everyone else has been paid, and 1% of the votes.',
-      'You can gain two ways: the company pays you cash (a dividend), or someone pays you more for your share than you did (a capital gain). Neither is promised, which makes shares riskier than bonds.',
-      'The worst case is losing what you paid. The company’s debts cannot be collected from you: limited liability.',
-      'Money reaches the company only when it sells new shares (primary market). Investors trading among themselves (secondary market) sets the price but sends the company nothing.',
-    ],
-    spot: ['Compare with debt: debt is promised and paid first; equity is whatever remains.'],
-    check: { q: 'You buy a share from another investor. Who receives your money?', a: 'The seller. The company receives nothing.' },
-  },
   ddm: {
     question: 'What is a share worth?',
     story: [

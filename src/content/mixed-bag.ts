@@ -68,10 +68,6 @@ export const MIXED_BAG: Drill[] = [
     num('Required return?', 12.8, 'pct', ['3 + 1.4 \\times 7 = 12.8\\%'], 'CAPM.'),
     pick('At 12% expected, K is…', ['underpriced (buy)', 'overpriced (avoid)', 'fairly priced'], 1, 'It offers less than its risk requires, so its price is too high.'),
   ]),
-  q(1, 4, 'pi', 'Ranking under a budget', 'Budget €100,000. Projects (cost; NPV): P (60; 21), Q (50; 20), R (50; 18), in €000. No part-projects.', [
-    pick('Which package adds the most value?', ['P only', 'Q + R', 'P + Q'], 1, 'Q + R costs exactly 100 and adds 38. P has the lowest index of the three; P + Q breaks the budget.'),
-    num('Profitability index of Q?', 0.4, 'num', ['\\frac{20}{50} = 0.40'], 'NPV per euro invested.'),
-  ]),
   // ---------------------------------------------------------------- level 2: solid
   q(2, 1, 'retire', 'Saving, then spending', 'You save €6,000 at the end of each of the next 25 years at 7%. You then draw a level amount at the end of each of the following 20 years, ending with nothing.', [
     num('Fund at the end of year 25?', saveFv, 'eur', ['FV = \\frac{6,000}{0.07}\\left(1.07^{25} - 1\\right)'], 'Future value of an annuity.', 5),

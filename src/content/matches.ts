@@ -95,7 +95,7 @@ export const spareCashBonds = defineMatch({
   title: 'Where to park the cash',
   host: 'rupert',
   concept: 'bond-price',
-  uses: ['credit-risk', 'price-yield'],
+  uses: ['price-yield'],
   base: { face: 100000 },
   vary: (rng) => ({ face: pickOne(rng, [50000, 100000, 150000]) }),
   build: ({ face }, { cash }) => {
@@ -247,59 +247,64 @@ export const budgetPackages = defineMatch({
   id: 'budget-packages',
   title: 'This year’s budget',
   host: 'margaux',
-  concept: 'profitability-index',
-  uses: ['npv'],
+  concept: 'npv',
+  uses: ['annuity', 'incremental-cf'],
   base: { k: 1 },
   vary: (rng) => ({ k: pickOne(rng, [0.5, 1, 1.5]) }),
   build: ({ k }, { cash }) => {
     const r = 10;
     const af = fin.annuityFactor(r / 100, 6);
+    // Yearly cash is set so each package's NPV lands near the target, then rounded to the nearest 100.
     const pk = [
-      { id: 'flagship', name: 'A flagship store on Grafton Street', cost: 280000 * k, npv: 60000 * k, spread: 0.35 },
-      { id: 'popups', name: 'Two pop-ups and a new e-shop', cost: 270000 * k, npv: 85000 * k, spread: 0.2 },
-      { id: 'workshop', name: 'Refit the workshop', cost: 120000 * k, npv: 30000 * k, spread: 0.05 },
-      { id: 'collab', name: 'Theo’s streetwear collab', cost: 150000 * k, npv: -20000 * k, spread: 0.4 },
-    ];
-    const pi = Object.fromEntries(pk.map((p) => [p.id, p.npv / p.cost]));
+      { id: 'flagship', name: 'A flagship store on Grafton Street', cost: 280000 * k, target: 60000 * k, spread: 0.35 },
+      { id: 'popups', name: 'Two pop-ups and a new e-shop', cost: 270000 * k, target: 85000 * k, spread: 0.2 },
+      { id: 'workshop', name: 'Refit the workshop', cost: 120000 * k, target: 30000 * k, spread: 0.05 },
+      { id: 'collab', name: 'Theo’s streetwear collab', cost: 150000 * k, target: -20000 * k, spread: 0.4 },
+    ].map((p) => {
+      const yearly = Math.round((p.cost + p.target) / af / 100) * 100;
+      return { ...p, yearly, npv: yearly * af - p.cost };
+    });
+    const npv = Object.fromEntries(pk.map((p) => [p.id, p.npv]));
     const options: MatchOption[] = pk.map((p) => ({
       id: p.id,
       name: p.name,
       cost: p.cost,
-      cells: { cost: eur(p.cost), npv: eur(p.npv), risk: risk(p.spread) },
+      cells: { cost: eur(p.cost), yearly: eur(p.yearly), risk: risk(p.spread) },
       outcome: {
         valueDelta: p.npv,
         cashDelta: -p.cost,
-        holding: { id: 'ch4-budget', label: p.name, start: 1, years: 6, amount: (p.cost + p.npv) / af, spread: p.spread },
+        holding: { id: 'ch4-budget', label: p.name, start: 1, years: 6, amount: p.yearly, spread: p.spread },
         news: `${p.name}: funded.`,
       },
     }));
+    const best = [...pk].sort((a, b) => b.npv - a.npv)[0];
     return {
       prompt: [
-        { who: 'margaux', text: `Here’s the real budget: we have ${eur(cash)} in the bank, and that’s all there is. Anything beyond it, Aoife lends at a penalty rate.` },
+        { who: 'margaux', text: `Here’s the real budget: we have ${eur(cash)} in the bank, and that’s all there is. Anything beyond it, Aoife lends at a penalty rate. Each package pays the same cash for six years, and our cost of capital is ${pct(r)}.` },
         { who: 'saoirse', text: 'The flagship. It’s the brand.' },
         { who: 'kenji', text: 'Pop-ups and the e-shop. I’ve run the spreadsheet.' },
         { who: 'theo', mood: 'happy', text: 'The streetwear collab! Everyone’s doing one.' },
       ],
-      ask: 'Work out each profitability index, label each package, then choose one.',
+      ask: 'Work out each NPV, label each package, then choose one.',
       columns: [
         { key: 'cost', label: 'Cost today' },
-        { key: 'npv', label: `NPV at ${pct(r)}` },
+        { key: 'yearly', label: 'Cash a year, 6 years' },
         { key: 'risk', label: 'How sure' },
       ],
       options,
-      compute: { label: 'PI', unit: 'number', values: pi, explain: 'PI = NPV ÷ cost.', tolerance: 0.005 },
+      compute: { label: 'NPV', unit: 'eur', values: npv, explain: `−cost + yearly cash × the ${pct(r)} six-year annuity factor (${w2(af)}).`, tolerance: 500 },
       labels: [
-        { id: 'per-euro', text: 'Most value per euro invested', answer: 'popups', why: `PI ${w2(pi.popups)}: the most NPV for each euro of a tight budget.` },
+        { id: 'value', text: 'Adds the most value', answer: best.id, why: `NPV ${eur(best.npv)}: the biggest gain in today’s money.` },
         { id: 'safe', text: 'Safest, and leaves cash in the bank', answer: 'workshop', why: 'Small, sure, and less than half the cost of the others.' },
         { id: 'bet', text: 'Biggest single bet', answer: 'flagship', why: 'The most cash at risk, with the widest swings.' },
-        { id: 'bad', text: 'Destroys value', answer: 'collab', why: `NPV ${eur(pk[3].npv)}: fashionable, but it loses money in today’s terms.`, bad: true },
+        { id: 'bad', text: 'Destroys value', answer: 'collab', why: `NPV ${eur(npv.collab)}: fashionable, but it loses money in today’s terms.`, bad: true },
       ],
       reasons: [
-        { id: 'r-per-euro', text: 'With a fixed budget, the most NPV per euro wins', label: 'per-euro' },
+        { id: 'r-value', text: 'I back whatever adds the most value', label: 'value' },
         { id: 'r-safe', text: 'I want cash left over for surprises', label: 'safe' },
         { id: 'r-bet', text: 'The brand needs a flagship, and I’ll accept the swings', label: 'bet' },
       ],
-      working: pk.map((p) => `PI_{${p.id}} = \\frac{${w0(p.npv)}}{${w0(p.cost)}} = ${w2(pi[p.id])}`),
+      working: pk.map((p) => `NPV_{${p.id}} = -${w0(p.cost)} + ${w0(p.yearly)} \\times ${w2(af)} = ${w0(p.npv)}`),
     };
   },
 });
@@ -311,8 +316,8 @@ export const portfolioMixes = defineMatch({
   id: 'portfolio-mixes',
   title: 'Where the surplus goes',
   host: 'rupert',
-  concept: 'capital-allocation',
-  uses: ['portfolio-risk', 'capm'],
+  concept: 'portfolio-risk',
+  uses: ['capm'],
   base: { rf: 4, rm: 10, sm: 15 },
   vary: (rng) => ({ rf: pickOne(rng, [3, 4, 5]), rm: pickOne(rng, [9, 10, 11]), sm: pickOne(rng, [14, 15, 18]) }),
   build: ({ rf, rm, sm }, { cash }) => {

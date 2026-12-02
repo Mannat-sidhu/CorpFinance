@@ -8,7 +8,7 @@ export const ACT_4: Act = {
   lecture: 'Lecture 5',
   chapters: 'BMA Ch5–6',
   blurb: 'Three managers pitch new lines. Each pitch hides a trap.',
-  concepts: ['payback', 'arr', 'irr', 'irr-pitfalls', 'incremental-irr', 'incremental-cf', 'depreciation-tax', 'working-capital', 'salvage', 'profitability-index'],
+  concepts: ['payback', 'arr', 'irr', 'irr-pitfalls', 'incremental-irr', 'incremental-cf', 'depreciation-tax', 'working-capital', 'salvage'],
   sessions: [
     {
       id: 'a4s1',
@@ -90,7 +90,7 @@ export const ACT_4: Act = {
     {
       id: 'a4s4',
       title: 'Make or buy',
-      blurb: 'Kenji’s buttons, and a budget too small for everything.',
+      blurb: 'Kenji’s buttons, and a real budget to spend.',
       parts: [
         {
           kind: 'story',
@@ -104,17 +104,8 @@ export const ACT_4: Act = {
         {
           kind: 'story',
           beats: [
-            { who: 'idris', text: 'Lovely projects, all of them. But the bank will only lend us €300,000 this year.' },
-            { who: 'margaux', text: 'Then the question changes: not “is it positive?” but “what gives the most per euro?”' },
-          ],
-        },
-        { kind: 'lesson', concepts: ['profitability-index'] },
-        { kind: 'problem', problem: 'capital-rationing' },
-        {
-          kind: 'story',
-          beats: [
-            { who: 'margaux', text: 'That was the practice round. Now the real one: our own bank balance is the budget.' },
-            { who: 'margaux', text: 'Whatever you pick will pay out, or not, for the next six years.' },
+            { who: 'idris', text: 'Lovely projects, all of them. But our own bank balance is the budget this year.' },
+            { who: 'margaux', text: 'Then the rule is the one that never changes: work out each NPV, and back the one that adds the most value. Whatever you pick will pay out, or not, for the next six years.' },
           ],
         },
         { kind: 'problem', problem: 'budget-packages' },
@@ -128,13 +119,12 @@ export const ACT_4: Act = {
       { who: 'narrator', text: 'Year-end. Two finalists, and the board wants a full paper on them.' },
       { who: 'theo', text: 'Project X: €24,000 now, then €6,000, €9,500, €28,000 and finally −€900 in year 4.' },
       { who: 'saoirse', text: 'Project Y: €15,000 now, then €2,500, €14,000, −€2,200 and €7,000.' },
-      { who: 'margaux', text: 'Cost of capital 12%. Payback, NPVs, the rationing call, and whether IRR is any use. Five parts. No help.' },
+      { who: 'margaux', text: 'Cost of capital 12%. Payback, both NPVs, and whether IRR is any use. Four parts. No help.' },
     ],
     problems: [
       { problem: 'payback-period', params: { name: 'Project Y', flows: [-15000, 2500, 14000, -2200, 7000], cutoff: 2 } },
       { problem: 'project-npv', params: { name: 'Project X', flows: [-24000, 6000, 9500, 28000, -900], r: 12, who: 'theo' } },
       { problem: 'project-npv', params: { name: 'Project Y', flows: [-15000, 2500, 14000, -2200, 7000], r: 12, who: 'saoirse' } },
-      { problem: 'pi-pair' },
       { problem: 'irr-usable' },
     ],
     paper: [

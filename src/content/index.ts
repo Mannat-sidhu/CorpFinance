@@ -73,6 +73,17 @@ export const methodsUpTo = (act: number) => Object.keys(METHODS).filter((id) => 
 /** Methods first taught in one chapter. */
 export const methodsOf = (act: number) => Object.keys(METHODS).filter((id) => METHOD_ACT[id] === act);
 
+/** Drops what an older save holds for ideas and questions that have since been removed, and keeps a saved place inside its episode. */
+export function pruneRemoved(save: SaveData): SaveData {
+  const found = save.resume ? findSession(save.resume.sessionId) : null;
+  return {
+    ...save,
+    slips: save.slips.filter((s) => CONCEPTS[s.concept] && PROBLEMS[s.problem]),
+    mastery: Object.fromEntries(Object.entries(save.mastery).filter(([id]) => CONCEPTS[id])),
+    resume: save.resume && found ? { ...save.resume, part: Math.min(save.resume.part, found.session.parts.length - 1), weak: save.resume.weak?.filter((c) => CONCEPTS[c]) } : null,
+  };
+}
+
 /** For saves from before holdings: assume the right call was made in every episode already played. */
 export function seedHoldings(save: SaveData): HeldItem[] {
   const out: HeldItem[] = [CORE_TRADING];

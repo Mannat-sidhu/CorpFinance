@@ -18,7 +18,6 @@ describe('multi-idea questions: numbers match an independent calculation', () =>
   it('a project at its CAPM rate: 11.4% gives an NPV of 23,865.59', () => near(answerOf('capm-project-npv'), 23865.59, 1));
   it('two projects at their own rates: A 16,389 v. B 47,392', () => near(answerOf('risk-adjusted-choice'), -31002.37, 1));
   it('a share at the CAPM rate: 1.8 ÷ (10.2% − 3%) = 25.00', () => near(answerOf('capm-gordon'), 25, 2));
-  it('growing cash, ranked by PI: 0.0716', () => near(answerOf('growing-pi'), 0.0716, 3));
   it('a dividend that starts late: 15.44', () => near(answerOf('delayed-dividend'), 15.44, 2));
   it('a real return from CAPM: 8.54%', () => near(answerOf('real-capm'), 8.5437, 3));
 });

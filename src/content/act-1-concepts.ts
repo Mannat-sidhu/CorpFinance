@@ -5,76 +5,6 @@ const c = (x: Omit<Concept, 'act'>): Concept => ({ act: 1, ...x });
 
 export const ACT1_CONCEPTS: Concept[] = [
   c({
-    id: 'real-financial',
-    name: 'Real and financial assets',
-    summary: 'Real assets produce goods and cash; financial assets are claims on them.',
-    lesson: {
-      plain: [
-        'A business needs things that actually make money: a studio, sewing machines, bolts of silk, a brand that people trust. These are real assets. They produce goods and services, and so they produce cash.',
-        'To pay for real assets, a business sells claims on them to investors. A share says “you own part of whatever the house earns”. A loan or a bond says “you will be paid back, with interest”. These claims are financial assets, also called securities.',
-        'A quick test: a real asset would still be useful if all the paperwork vanished. A financial asset is the paperwork: a claim on someone else\'s real assets.',
-        'A financial market is where people who want to borrow meet people who want to invest or lend.',
-      ],
-      traps: [
-        'Intangible things such as a brand name, a patent or a print archive are real assets. They produce cash.',
-        'A loan is a financial asset for the lender. It is the same contract seen from the other side.',
-      ],
-    },
-  }),
-  c({
-    id: 'invest-finance',
-    name: 'Investment and financing decisions',
-    summary: 'Investment: which real assets to buy. Financing: where the money comes from.',
-    lesson: {
-      plain: [
-        'All of corporate finance comes down to two questions: where do we get the money, and where do we put it?',
-        'The investment decision (also called capital budgeting) is which real assets to buy: a machine, a new collection, a second boutique.',
-        'The financing decision is how to pay for them: borrow (debt, such as a bank loan or a bond) or sell part of the business (equity, that is shares).',
-        'Answer those two well and you have run a business.',
-      ],
-      traps: [
-        'Buying a machine with a bank loan involves both decisions. Buying the machine is the investment decision; taking the loan is the financing decision. Judge them separately.',
-        'Issuing shares or bonds is always financing, even when the money is earmarked for a specific project.',
-      ],
-    },
-  }),
-  c({
-    id: 'shareholder-value',
-    name: 'Maximising shareholder value',
-    summary: 'The goal: make the owners’ stake worth as much as possible.',
-    lesson: {
-      plain: [
-        'Whose interests should the financial manager serve? The widely agreed answer is the shareholders: decisions should maximise the value of their stake.',
-        'Four reasons. Shareholders own the business. They control it, by electing the board. In some countries it is the law. And they are the residual claimants: the bank, staff and suppliers all have fixed, contracted payoffs, so any extra value the business creates goes to the shareholders.',
-        'Because everyone else is paid a fixed amount, maximising shareholder value usually means maximising the market value of the whole firm.',
-        'Finance is about decisions for the future. Accounting (financial reporting) records and communicates the effects of past decisions. Accounting data feed finance decisions, but the focus is the future.',
-        'In this game, the value shown at the top is the house\'s value to its owners. Good decisions raise it; bad ones visibly destroy it.',
-      ],
-      traps: [
-        'Maximising this year\'s accounting profit is not the same thing. Profit ignores when the cash arrives and how risky it is.',
-        'People argue about this goal (ESG, for one), but it is still the yardstick we use.',
-      ],
-    },
-  }),
-  c({
-    id: 'opportunity-cost',
-    name: 'Opportunity cost of capital',
-    summary: 'The return given up by not investing elsewhere at the same risk: r.',
-    lesson: {
-      plain: [
-        'Money put into a project could have been invested somewhere else. The return you give up is the opportunity cost of capital, written r.',
-        'It is set by the market: what investors could earn on other investments of similar risk.',
-        'This is why a euro today is worth more than a euro next year. Today\'s euro can be invested to earn r, so €1 now becomes €(1 + r) in a year.',
-        'r acts as the “exchange rate” between euros at different dates. Everything in the rest of the module uses it.',
-      ],
-      formula: { tex: '€1 \\text{ today} = €(1 + r) \\text{ in one year}' },
-      traps: [
-        'Spare cash is not free to use. Its opportunity cost is what it could earn elsewhere.',
-        'A project is worth doing only if it earns more than r: more than investors could get elsewhere at the same risk.',
-      ],
-    },
-  }),
-  c({
     id: 'pv-fv',
     name: 'Present value, future value and discount factors',
     summary: 'Grow forward with (1 + r)^T; discount back with 1/(1 + r)^T.',
@@ -142,24 +72,6 @@ export const ACT1_CONCEPTS: Concept[] = [
       traps: [
         'Do not discount C₀. It is already in today’s money.',
         'Adding undiscounted cash flows (3 × 90,000 = 270,000) overstates their value. Cash later is worth less.',
-      ],
-    },
-  }),
-  c({
-    id: 'agency',
-    name: 'Agency problems: Type I and Type II',
-    summary: 'Type I: managers v. shareholders. Type II: large v. small shareholders.',
-    lesson: {
-      plain: [
-        'Owners hire managers to run the business for them. The managers are their agents. Agents may pursue their own interests instead of the owners\'. As Adam Smith noted in 1776, people managing “other people\'s money” rarely watch over it as carefully as their own.',
-        'Type I: managers against shareholders. Managers want wealth, perks and power; shareholders want the firm\'s value maximised. Think of a chief executive with a huge salary and a private jet, paid for by pension funds that own the shares.',
-        'Type II: large shareholders against small shareholders. A controlling holder can use their votes to benefit themselves at the small holders\' expense. Think of a founder whose super-voting shares outvote everyone else.',
-        'Agency costs come in two kinds. Direct costs: value lost through mismanagement and the conflict itself. Indirect costs: money spent to reduce the conflict, such as audits and monitoring.',
-        'Remedies include tying managers\' pay to performance, a board that holds managers to account, and shareholders\' votes, including proxy votes.',
-      ],
-      traps: [
-        'A founder who is also a large shareholder can still cause a Type II problem by gaining at the small shareholders\' expense.',
-        'Spending on monitoring is itself an agency cost (the indirect kind), even though it is meant to help.',
       ],
     },
   }),

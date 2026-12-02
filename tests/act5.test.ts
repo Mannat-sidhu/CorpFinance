@@ -52,12 +52,6 @@ describe('Chapter V story numbers', () => {
     expect(callOf('required-return', { rf: 4, rm: 12, beta: 1.5, expected: 15 })).toBe('no');
     near(answerOf('implied-beta'), 0.9, 3);
   });
-  it('slides: market 10% / SD 15%, bills 5%: SD 10 → 66.7% in the market', () => {
-    near(answerOf('mix-risk-free'), 66.667, 2);
-    expect(callOf('mix-risk-free')).toBe('no');
-    near(answerOf('mix-risk-free', { rf: 5, rm: 10, sm: 15, kind: 'ret', target: 15 }), 200, 1);
-    expect(callOf('mix-risk-free', { rf: 5, rm: 10, sm: 15, kind: 'ret', target: 15 })).toBe('yes');
-  });
   it('Ch7 P21: A, D and G are the inefficient portfolios, each with a named better one', () => {
     const p = PROBLEMS['efficient-or-not'] as ClassifyProblem;
     const bad = p.items.filter((i) => i.category === 'inefficient').map((i) => i.text.slice(10, 11));
@@ -65,15 +59,11 @@ describe('Chapter V story numbers', () => {
     for (const i of p.items.filter((x) => x.category === 'inefficient')) expect(i.why).toMatch(/Portfolio [A-H] offers/);
   });
   it('exam room: beta 1.634 from five years of data, required return 12.80%', () => near(answerOf('exam-beta-capm'), 12.8036, 3));
-  it('exam room: SD 9 of 16 at 3–11% gives 7.5%, short of an 8% target', () => {
-    near(answerOf('exam-target-mix'), 7.5, 3);
-    expect(callOf('exam-target-mix')).toBe('no');
-  });
 });
 
 describe('Chapter V decisions are real calls', () => {
   // These teach a fixed lesson: the same answer by design.
-  const fixed = new Set(['why-not-all-risk', 'why-no-patterns']);
+  const fixed = new Set(['why-not-all-risk']);
   for (const p of ACT5_PROBLEMS.filter((x): x is CalcProblem => x.kind === 'calc' && !fixed.has(x.id))) {
     it(`${p.id}: more than one call comes up across variations`, () => {
       const rng = mulberry32(31);

@@ -1,6 +1,6 @@
 // App shell: status bar, news line, and the screens.
 import { useEffect, useRef, useState } from 'react';
-import { ACTS, ALL_CONCEPT_IDS, CHARACTERS, CONCEPTS, findSession, seedHoldings } from '../content';
+import { ACTS, ALL_CONCEPT_IDS, CHARACTERS, CONCEPTS, findSession, pruneRemoved, seedHoldings } from '../content';
 import { eur, eurSigned } from '../engine/format';
 import { conceptState, intervalScale, isDue, stageOf, weakest } from '../engine/mastery';
 import type { SessionRecord } from '../engine/save';
@@ -514,7 +514,7 @@ function Settings() {
             const f = e.target.files?.[0];
             if (!f) return;
             try {
-              const data = await importSave(f, seedHoldings);
+              const data = await importSave(f, seedHoldings, pruneRemoved);
               if (!window.confirm('Replace the progress on this device with the imported file?')) return;
               setSave(() => data);
               setMsg('Progress imported.');

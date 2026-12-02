@@ -2,7 +2,7 @@ import { ACTS, PROBLEMS } from '../src/content';
 import * as f from '../src/engine/finance';
 import { expectedValues, markWorksheet } from '../src/engine/grading';
 import { mulberry32 } from '../src/engine/rng';
-import type { CalcProblem, WorksheetProblem } from '../src/engine/types';
+import type { CalcProblem, MatchProblem, WorksheetProblem } from '../src/engine/types';
 
 const answerOf = (id: string, params?: unknown) => {
   const p = PROBLEMS[id] as CalcProblem;
@@ -37,11 +37,6 @@ describe('Chapter IV against the Ch5–6 problem set and slides', () => {
   it('P12 has the same incremental flows: 10%', () =>
     near(answerOf('incremental-irr', { big: [-400000, 250000, 300000], small: [-200000, 140000, 179000], r: 9 }), 10, 3));
   it('P15 make-or-buy: NPV ≈ +€255,400 with working capital', () => near(answerOf('make-or-buy'), 255401, -1));
-  it('capital rationing: buttons + scarves (€110,000) beat the workshop (€90,000)', () => {
-    near(answerOf('capital-rationing'), 110000);
-    const p = PROBLEMS['capital-rationing'] as CalcProblem;
-    expect(p.build(p.real ?? p.base).decision.correct).toBe('bc');
-  });
 });
 
 describe('P14 Better Mousetrap worksheet', () => {
@@ -96,8 +91,22 @@ describe('Boss: Projects X and Y at 12% (fresh numbers)', () => {
     near(run(1).v, 8288.4, 0);
     near(run(2).v, 1275.6, 0);
   });
-  it('capital rationing: PI X 0.35 beats PI Y 0.09', () => {
-    near(run(3).v, 0.35, 2);
-    expect(run(3).inst.decision.correct).toBe('x');
-  });
+});
+
+describe('Chapter IV year-end budget uses NPV only', () => {
+  const p = PROBLEMS['budget-packages'] as MatchProblem;
+  for (const k of [0.5, 1, 1.5]) {
+    it(`k=${k}: NPVs match −cost + cash × annuity factor, and the pop-ups add the most value`, () => {
+      const inst = p.build({ k }, { cash: 400000 } as never);
+      const af = f.annuityFactor(0.1, 6);
+      const costs = Object.fromEntries(inst.options.map((o) => [o.id, o.cost]));
+      for (const o of inst.options) {
+        const yearly = Number(o.cells.yearly.replace(/[^0-9]/g, ''));
+        expect(inst.compute!.values[o.id]).toBeCloseTo(yearly * af - costs[o.id], 0);
+      }
+      const best = Object.entries(inst.compute!.values).sort((a, b) => b[1] - a[1])[0][0];
+      expect(best).toBe('popups');
+      expect(inst.labels.find((l) => l.id === 'value')!.answer).toBe('popups');
+    });
+  }
 });

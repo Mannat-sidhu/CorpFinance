@@ -2,7 +2,7 @@
 import * as fin from '../engine/finance';
 import { eur, pct } from '../engine/format';
 import { pickInt, pickOne, pickRate } from '../engine/rng';
-import type { BriefProblem, ClassifyProblem, Problem, TableProblem } from '../engine/types';
+import type { ClassifyProblem, Problem, TableProblem } from '../engine/types';
 import { dec, defineCalc, onePlus, range, rd, roundTo, w0, w2, w4 } from './helpers';
 
 const word = (n: number) => ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'][n] ?? String(n);
@@ -77,52 +77,6 @@ export const premiumTable: TableProblem = {
     { label: 'Coupon 6%, market yield 6%', answers: ['Equal', 'Stays'], why: 'Coupon equals the yield: at par, and it stays there.' },
     { label: 'Yield to maturity below the coupon rate', answers: ['Above', 'Falls'], why: 'Same as coupon above yield: a premium bond.' },
   ],
-};
-
-export const ratingsClassify: ClassifyProblem = {
-  kind: 'classify',
-  id: 'ratings',
-  title: 'Investment grade or junk?',
-  host: 'rupert',
-  concept: 'credit-risk',
-  prompt: ['Ratings decide who’s allowed to buy your bonds. Sort these for me.'],
-  categories: [
-    { id: 'ig', label: 'Investment grade' },
-    { id: 'junk', label: 'Junk (high-yield)' },
-  ],
-  show: 5,
-  items: [
-    { text: 'AAA', category: 'ig', why: 'The top rating.' },
-    { text: 'AA+', category: 'ig', why: 'Very high quality.' },
-    { text: 'A−', category: 'ig', why: 'Still comfortably investment grade.' },
-    { text: 'BBB', category: 'ig', why: 'The lowest investment-grade rating.' },
-    { text: 'BB+', category: 'junk', why: 'Just below the line: junk.' },
-    { text: 'B', category: 'junk', why: 'Speculative.' },
-    { text: 'CCC', category: 'junk', why: 'Default is a real possibility.' },
-  ],
-};
-
-export const whyPayMore: BriefProblem = {
-  kind: 'brief',
-  id: 'why-pay-more',
-  title: 'Why do we pay more?',
-  host: 'idris',
-  concept: 'credit-risk',
-  prompt: [
-    { who: 'idris', mood: 'worried', text: 'Why on earth are we paying 6% when the government borrows for ten years at 3%? Explain it to the board.' },
-  ],
-  question: 'Why do a company’s bonds offer a higher yield than government bonds of the same maturity?',
-  cards: [
-    { text: 'A company can default. A government borrowing in its own currency very rarely does.', kind: 'key', why: 'This is credit (default) risk.' },
-    { text: 'Investors demand a default premium: extra yield for bearing that risk.', kind: 'key', why: 'The premium is the gap between the two yields.' },
-    { text: 'The lower the credit rating, the bigger the default premium.', kind: 'key', why: 'Ratings measure the risk of default.' },
-    { text: 'Default premiums widen in recessions, when defaults look more likely.', kind: 'key', why: 'The premium moves with the economy.' },
-    { text: 'Company bonds are always longer, and longer bonds always pay more.', kind: 'trap', why: 'The comparison is at the same maturity.' },
-    { text: 'A higher coupon makes our bond worth more, so we can afford it.', kind: 'trap', why: 'The higher yield compensates for risk; it doesn’t make the bond more valuable.' },
-    { text: 'Bonds pay a fixed coupon until maturity.', kind: 'filler', why: 'True for both kinds of bond, so it doesn’t explain the gap.' },
-  ],
-  model:
-    'Unlike a government, a company can fail to pay. Investors bear this credit (default) risk, so they demand a default premium: extra yield over a government bond of the same maturity. The premium is larger the lower the credit rating, and it widens in recessions, when defaults look more likely.',
 };
 
 // ---------------------------------------------------------------- calculations
@@ -598,4 +552,4 @@ export const realReturn2y = defineCalc({
   },
 });
 
-export const ACT2_PROBLEMS: Problem[] = [contractOrMarket, premiumTable, ratingsClassify, whyPayMore, houseBond, semiBond, rateRise, maturityRisk, bondYtm, realRate, realReturn2y];
+export const ACT2_PROBLEMS: Problem[] = [contractOrMarket, premiumTable, houseBond, semiBond, rateRise, maturityRisk, bondYtm, realRate, realReturn2y];

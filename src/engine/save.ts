@@ -109,11 +109,14 @@ const OLD_KEY = 'atelier-noor/save/v1';
 export type SeedHoldings = (save: SaveData) => HeldItem[];
 
 export class LocalSaveStore implements SaveStore {
-  constructor(private seed?: SeedHoldings) {}
+  constructor(
+    private seed?: SeedHoldings,
+    private clean: (s: SaveData) => SaveData = (s) => s,
+  ) {}
   load() {
     try {
       const raw = localStorage.getItem(KEY) ?? localStorage.getItem(OLD_KEY);
-      return raw ? migrate(JSON.parse(raw), this.seed) : null;
+      return raw ? this.clean(migrate(JSON.parse(raw), this.seed)) : null;
     } catch {
       return null;
     }
@@ -184,6 +187,6 @@ export function exportSave(data: SaveData) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export async function importSave(file: File, seed?: SeedHoldings): Promise<SaveData> {
-  return migrate(JSON.parse(await file.text()), seed);
+export async function importSave(file: File, seed?: SeedHoldings, clean: (s: SaveData) => SaveData = (s) => s): Promise<SaveData> {
+  return clean(migrate(JSON.parse(await file.text()), seed));
 }

@@ -7,7 +7,7 @@ import type { Problem } from '../engine/types';
 export const FRESH_IDS = new Set([
   'house-bond', 'semi-bond', 'rate-rise', 'real-rate', 'real-return-2y',
   'one-year-price', 'level-yield', 'gordon-d0', 'sustainable-growth', 'growth-premium',
-  'theo-scarves', 'incremental-irr', 'make-or-buy', 'capital-rationing', 'handbag-worksheet',
+  'theo-scarves', 'incremental-irr', 'make-or-buy', 'handbag-worksheet',
   'index-return', 'real-markets', 'risk-premium-years', 'real-stock-average',
   'mix-two-stocks', 'scrooge-portfolio', 'stock-beta', 'portfolio-beta', 'required-return', 'implied-beta',
 ]);

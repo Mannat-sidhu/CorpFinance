@@ -106,7 +106,7 @@ export const ACT5_CONCEPTS: Concept[] = [
         working: ['\\sigma_{p}^{2} = 0.36(100) + 0.16(400) + 2(0.6)(0.4)(0.5)(10)(20)', '= 36 + 64 + 48 = 148', '\\sigma_{p} = \\sqrt{148} = 12.17\\%'],
         answer: '12.17%, against a weighted average of 14%',
       },
-      traps: ['Take the square root at the end: the formula gives a variance.', 'The weights must add to 1.', 'At correlation +1, the portfolio SD is exactly the weighted average of the two SDs.'],
+      traps: ['Take the square root at the end: the formula gives a variance.', 'The weights must add to 1.', 'At correlation +1, the portfolio SD is exactly the weighted average of the two SDs.', 'A portfolio is efficient if nothing else offers more return for the same risk, or less risk for the same return.'],
     },
   }),
   c({
@@ -158,38 +158,6 @@ export const ACT5_CONCEPTS: Concept[] = [
         answer: '16%',
       },
       traps: ['Multiply beta by the premium (R_m − R_f), not by R_m.', 'Beta below 1 gives a required return below the market’s, not below the risk-free rate.', 'Expected return above the CAPM return means a positive NPV.'],
-    },
-  }),
-  c({
-    id: 'capital-allocation',
-    name: 'Mixing the market with the risk-free asset',
-    summary: 'Everyone holds the market portfolio plus the risk-free asset. How much of each depends on target risk or return.',
-    lesson: {
-      plain: [
-        'With a risk-free asset available, every investor should hold the same risky portfolio: the market. Combining it with a risk-free asset is what sets your risk.',
-        'Portfolio risk = weight in the market × the market’s SD (the risk-free asset adds none). Portfolio return = risk-free rate + weight × the market premium.',
-        'Want less risk? Hold more risk-free. Want more return? Hold more market. A weight above 100% means borrowing at the risk-free rate to invest more in the market.',
-      ],
-      formula: { tex: 'w_{m} = \\frac{\\sigma_{target}}{\\sigma_{m}} \\qquad w_{m} = \\frac{R_{target} - R_{f}}{R_{m} - R_{f}}', where: [LEARN, 'The first for a target risk, the second for a target return'] },
-      example: {
-        prompt: 'The market returns 10% with SD 15%; the risk-free rate is 5%. You want a portfolio SD of 10%.',
-        working: ['w_{m} = \\frac{10}{15} = 0.667', 'w_{rf} = 1 - 0.667 = 0.333'],
-        answer: '66.7% in the market, 33.3% risk-free',
-      },
-      traps: ['The weights add to 1; a negative risk-free weight means borrowing.', 'Hitting a target return uses the premium; hitting a target risk uses the SDs.', 'A portfolio is efficient if nothing else offers more return for the same risk, or less risk for the same return.'],
-    },
-  }),
-  c({
-    id: 'market-efficiency',
-    name: 'Market efficiency',
-    summary: 'Weak: past prices say nothing. Semi-strong: all public information is in the price. Strong: all information is.',
-    lesson: {
-      plain: [
-        'All of this assumes you can’t reliably pick winners. That holds if markets are efficient: prices already reflect what is knowable.',
-        'Weak form: today’s price already reflects all past prices, so charts can’t predict tomorrow. Prices follow a random walk. If they didn’t, people would trade on the pattern until it disappeared.',
-        'Semi-strong: prices also reflect all public information, so they jump the moment news breaks and don’t drift afterwards. Strong: prices reflect all information, even private. If so, professional fund managers wouldn’t beat the market on average.',
-      ],
-      traps: ['“Efficient” doesn’t mean prices are always right. It means you can’t systematically predict their changes.', 'Each form includes the one before: strong includes semi-strong, which includes weak.', 'Evidence that managers fail to beat the index supports the strong form.'],
     },
   }),
 ];

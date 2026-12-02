@@ -5,19 +5,6 @@ const c = (x: Omit<Concept, 'act'>): Concept => ({ act: 3, ...x });
 
 export const ACT3_CONCEPTS: Concept[] = [
   c({
-    id: 'stock-basics',
-    name: 'What a share is',
-    summary: 'Shareholders own what’s left after everyone else is paid. New shares are sold in the primary market.',
-    lesson: {
-      plain: [
-        'A share is a slice of ownership. Shareholders get paid last, after the bank and the bondholders: they’re the residual claimants. In return they get the votes, and limited liability: they can lose what they put in, no more.',
-        'Their payouts are dividends, and unlike coupons nobody promises how big or when. That’s what makes shares hard to value.',
-        'When a company sells new shares, that’s the primary market: venture capital for young firms, an IPO when it first goes public, a seasoned offering after that. When investors trade existing shares with each other, that’s the secondary market. The company gets nothing from those trades.',
-      ],
-      traps: ['Buying shares on an exchange or an app is the secondary market: the money goes to the seller, not the company.', 'Dividends aren’t promised. Coupons are.'],
-    },
-  }),
-  c({
     id: 'ddm',
     name: 'The dividend discount model',
     summary: 'A share is worth the PV of its future dividends. One year ahead: P₀ = (D₁ + P₁) ÷ (1 + r).',

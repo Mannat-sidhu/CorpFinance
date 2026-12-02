@@ -8,7 +8,7 @@ export const ACT_3: Act = {
   lecture: 'Lecture 4',
   chapters: 'BMA Ch4',
   blurb: 'An angel investor wants a stake. What is a share in the house worth?',
-  concepts: ['stock-basics', 'ddm', 'gordon', 'payout-plowback', 'pvgo', 'multi-stage'],
+  concepts: ['ddm', 'gordon', 'payout-plowback', 'pvgo', 'multi-stage'],
   sessions: [
     {
       id: 'a3s1',
@@ -25,8 +25,6 @@ export const ACT_3: Act = {
             { who: 'idris', mood: 'worried', text: 'A stake? Out of whose 60%, exactly?' },
           ],
         },
-        { kind: 'lesson', concepts: ['stock-basics'] },
-        { kind: 'problem', problem: 'primary-secondary' },
         { kind: 'lesson', concepts: ['ddm'] },
         { kind: 'problem', problem: 'one-year-price' },
         { kind: 'problem', problem: 'level-yield' },

@@ -162,20 +162,6 @@ export const ACT2_CONCEPTS: Concept[] = [
     },
   }),
   c({
-    id: 'credit-risk',
-    name: 'Default risk and ratings',
-    summary: 'Companies can default, so their bonds pay a default premium. BBB and above is investment grade.',
-    lesson: {
-      plain: [
-        'Governments rarely miss a payment in their own currency. Companies can. That’s credit risk, or default risk.',
-        'Investors want paying for it: a default premium, the extra yield on top of a safe bond with the same maturity.',
-        'Rating agencies grade the risk. BBB and above is investment grade. Below that it’s junk, politely called high-yield.',
-        'In a recession, defaults look likelier, so default premiums widen.',
-      ],
-      traps: ['A lower rating means a higher yield and a lower price, not the other way round.', 'BBB is still investment grade. BB is not.'],
-    },
-  }),
-  c({
     id: 'real-nominal',
     name: 'Real and nominal rates',
     summary: '1 + real = (1 + nominal) ÷ (1 + inflation). Real is what your money can buy.',

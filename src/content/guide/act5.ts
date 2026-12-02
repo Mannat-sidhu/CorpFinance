@@ -98,27 +98,4 @@ export const GUIDE_5: Record<string, Guide> = {
     spot: ['Beta, a risk-free rate and a market return or premium. Check which you were given: if “premium”, do not subtract the safe rate again.'],
     check: { q: 'Safe rate 3%, market return 9%, beta 2.', a: '3 + 2 × (9 − 3) = 15%.' },
   },
-  'capital-allocation': {
-    question: 'How much should go into the market, and how much stay safe?',
-    story: [
-      'Split money between a safe asset and the market portfolio. The safe asset does not move, so all the risk comes from the market share.',
-      'Put 60% in a market with standard deviation 20% and your risk is 12%. Your expected return is the safe rate plus 60% of the premium.',
-      'So choose the weight from your target: target risk ÷ market risk, or (target return − safe rate) ÷ premium.',
-      'A weight above 100% means borrowing at the safe rate to invest more.',
-    ],
-    symbols: [['w_{m}', 'fraction in the market'], ['\\sigma_{target}', 'the risk you want'], ['\\sigma_{m}', 'market standard deviation'], ['R_{target}', 'the return you want']],
-    why: ['Both risk and extra return rise in a straight line with the market weight.'],
-    spot: ['“An investor wants a standard deviation of x% (or a return of y%) using the market and treasury bills.”'],
-    check: { q: 'Target risk 12%, market risk 20%.', a: '60% in the market, 40% safe.' },
-  },
-  'market-efficiency': {
-    question: 'Can you reliably beat the market?',
-    story: [
-      'If a share were obviously cheap, people would rush to buy it and the price would rise until it was not. Competition pushes information into prices quickly.',
-      'An efficient market is one where prices already reflect the available information. There are three strengths: weak (past prices are in the price), semi-strong (all public information is), strong (even private information is).',
-      'It does not mean prices never change or are never wrong. New information arrives unpredictably, so price changes are hard to predict.',
-    ],
-    spot: ['Match the information used to the form: price charts (weak), published reports and news (semi-strong), inside knowledge (strong).'],
-    check: { q: 'Someone profits regularly from studying published accounts. Which form is contradicted?', a: 'Semi-strong, and therefore strong too. Weak form is not contradicted by this.' },
-  },
 };

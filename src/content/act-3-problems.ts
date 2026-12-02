@@ -2,7 +2,7 @@
 import * as fin from '../engine/finance';
 import { eur, pct } from '../engine/format';
 import { pickInt, pickOne, pickRate } from '../engine/rng';
-import type { BriefProblem, ClassifyProblem, DecisionSpec, Problem } from '../engine/types';
+import type { BriefProblem, DecisionSpec, Problem } from '../engine/types';
 import { dec, defineCalc, onePlus, range, rd, roundTo, w2, w4 } from './helpers';
 
 const word = (n: number) => ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][n] ?? String(n);
@@ -49,28 +49,6 @@ function compareDecision(value: number, label: string, others: { label: string; 
 const stockOutcomes = (keys: string[], news: string) => Object.fromEntries(keys.map((k) => [k, { valueDelta: 0, news }]));
 
 // ---------------------------------------------------------------- sorting and briefs
-
-export const primarySecondary: ClassifyProblem = {
-  kind: 'classify',
-  id: 'primary-secondary',
-  title: 'Where does the money go?',
-  host: 'celine',
-  concept: 'stock-basics',
-  prompt: ['Before I write a cheque, show me you know how share markets work. Does the company get money from each of these?'],
-  categories: [
-    { id: 'primary', label: 'Primary: the company raises money' },
-    { id: 'secondary', label: 'Secondary: investors trade with each other' },
-  ],
-  show: 5,
-  items: [
-    { text: 'Céline buys new shares in Atelier Noor for €400,000', category: 'primary', why: 'New shares, money to the company: venture capital.' },
-    { text: 'A fashion group lists on the stock exchange for the first time', category: 'primary', why: 'An IPO.' },
-    { text: 'A listed rival sells extra new shares to fund stores', category: 'primary', why: 'A seasoned equity offering.' },
-    { text: 'You buy shares in a listed rival on a trading app', category: 'secondary', why: 'The money goes to whoever sold them.' },
-    { text: 'A pension fund sells its shares in a luxury group to a hedge fund', category: 'secondary', why: 'Existing shares changing hands.' },
-    { text: 'Idris sells some of his Atelier Noor shares to Céline', category: 'secondary', why: 'Existing shares; the house gets nothing.' },
-  ],
-};
 
 export const retainOrPay: BriefProblem = {
   kind: 'brief',
@@ -586,4 +564,4 @@ export const twoStageProblem = defineCalc({
   },
 });
 
-export const ACT3_PROBLEMS: Problem[] = [primarySecondary, retainOrPay, oneYearPrice, levelYield, gordonD0, sustainableGrowth, pvgoProblem, growthPremium, twoStageProblem];
+export const ACT3_PROBLEMS: Problem[] = [retainOrPay, oneYearPrice, levelYield, gordonD0, sustainableGrowth, pvgoProblem, growthPremium, twoStageProblem];

@@ -1,50 +1,6 @@
 import type { Guide } from './types';
 
 export const GUIDE_1: Record<string, Guide> = {
-  'real-financial': {
-    question: 'When a business “owns something”, what kind of thing is it?',
-    story: [
-      'Picture the atelier on its first morning. There is a cutting table, a sewing machine and a name people are starting to recognise. These do the earning. Take them away and no clothes get made or sold. They are real assets.',
-      'To buy them you needed money. A friend gave you some in return for a share of future profits, and a bank lent you some in return for repayment with interest. Each of them now holds a promise. Those promises are financial assets.',
-      'The same promise looks different from the two sides. To the bank, your loan is something it owns (an asset). To you, it is something you owe (a liability).',
-      'So money flows in a circle: investors buy financial assets, the business spends that cash on real assets, the real assets earn cash, and the cash goes back to investors or is reinvested.',
-    ],
-    spot: ['You are asked to sort a list of items. Ask: does it produce goods or services (real), or is it a claim on money someone else will produce (financial)?'],
-    check: { q: 'A patent, a government bond, a delivery van, a share in a rival. Which are real?', a: 'The patent and the van are real. The bond and the share are financial claims.' },
-  },
-  'invest-finance': {
-    question: 'What are the two big jobs of a financial manager?',
-    story: [
-      'Job one is spending: should we buy the second cutting machine? This is the investment decision, also called capital budgeting. You are choosing real assets.',
-      'Job two is funding: where does the cash for it come from? Borrow it, sell new shares, or use profits you kept. This is the financing decision. Debt means borrowed money that must be repaid. Equity means the owners’ money.',
-      'Keep them apart in your head. A bad machine stays bad even with a cheap loan, and a good machine stays good even if you pay for it with shares.',
-    ],
-    spot: ['“Which should we buy, build or launch?” is investment. “How should we pay for it or return cash to owners?” is financing.'],
-    check: { q: 'The house issues a bond to fund a new shop. Which decision is the bond, and which is the shop?', a: 'The bond is the financing decision; the shop is the investment decision.' },
-  },
-  'shareholder-value': {
-    question: 'What is the manager actually trying to achieve?',
-    story: [
-      'Different owners want different things. One wants cash now, another wants growth, a third hates risk. A manager cannot please each taste directly.',
-      'But there is one thing they all prefer: being richer. A richer owner can sell some shares for cash, or hold on, or move into safer investments. So the shared goal is to make the owners’ shares worth as much as possible today.',
-      '“Worth as much as possible” is not the same as “biggest profit this year”. You can raise this year’s profit by skipping repairs or training, and lose far more later. Value counts all future cash, when it arrives and how risky it is.',
-      'Shareholders are paid last. Staff, suppliers and lenders have agreed amounts. Whatever is left belongs to the owners, which is what “residual claimant” means.',
-    ],
-    spot: ['Options such as “maximise sales”, “maximise this year’s profit” or “avoid all risk” sound sensible but are not the goal. Look for market value of the owners’ stake.'],
-    check: { q: 'A plan lifts this year’s profit but lowers the share price. Should a value-maximising manager take it?', a: 'No. The lower price says investors expect to lose more later than they gain now.' },
-  },
-  'opportunity-cost': {
-    question: 'If we already have the money, why is using it not free?',
-    story: [
-      'You have €1,000 in hand. Plan A is to put it into new stock. But you could instead put it in an investment of similar risk that pays 8%. In a year that would be €1,080.',
-      'So by choosing the stock you give up €80. That forgone return is the cost of using your own money. The stock must bring back more than €1,080 to be worth it.',
-      '“Similar risk” matters. Comparing a risky fashion launch with a safe savings account is unfair: the launch must beat what investors could earn on something equally risky.',
-      'This rate gets several names in questions: opportunity cost of capital, discount rate, required return, or simply r. They are the same number doing the same job.',
-    ],
-    symbols: [['r', 'the return available on another investment with the same risk']],
-    spot: ['“Investments of similar risk return x%” is handing you r.'],
-    check: { q: 'A safe account pays 2%. Shares as risky as your project return 11%. Which rate judges the project?', a: '11%, because it matches the project’s risk.' },
-  },
   'pv-fv': {
     question: 'How do you compare money paid on different dates?',
     story: [
@@ -70,17 +26,6 @@ export const GUIDE_1: Record<string, Guide> = {
     why: ['It is the present value rule used once per payment, then added. Nothing more.'],
     spot: ['“Should we invest?”, “how much value does it add?”, or any list of costs now and benefits later.'],
     check: { q: 'Pay €100 now, receive €121 in two years, r = 10%. What is the NPV and what does it mean?', a: '−100 + 121 ÷ 1.21 = 0. You earn exactly 10%, no better and no worse than the alternative.' },
-  },
-  agency: {
-    question: 'What goes wrong when one person runs things for another?',
-    story: [
-      'You hire someone to run your second shop. You want the shop to be worth more. They may want a bigger office, an easy week, or a bonus that depends on this month only. Their interest and yours differ, and you cannot watch them all day. That is an agency problem.',
-      'The person acting is the agent; the person they act for is the principal. In a company the managers are agents of the shareholders. This is Type I.',
-      'Type II is a clash between owners. Someone with most of the votes can steer deals to their own advantage, for instance buying from their own family firm at a high price, and the small shareholders pay.',
-      'The cost shows up twice: value lost through bad choices (direct), and money spent preventing them, such as audits (indirect).',
-    ],
-    spot: ['Ask who gains and who loses. Managers against owners: Type I. Controlling owner against minority owners: Type II.'],
-    check: { q: 'A majority owner makes the company rent a building from their relative at double the market rent. Which type?', a: 'Type II: the large shareholder gains at the expense of the small ones.' },
   },
   perpetuity: {
     question: 'What is a payment that never stops worth today?',

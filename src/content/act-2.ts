@@ -7,8 +7,8 @@ export const ACT_2: Act = {
   title: 'Borrowing to grow',
   lecture: 'Lecture 3',
   chapters: 'BMA Ch3',
-  blurb: 'Issue your first bond. Then rates rise and the rating agency comes calling.',
-  concepts: ['bond-basics', 'bond-price', 'premium-discount', 'bond-semiannual', 'price-yield', 'ytm', 'credit-risk', 'real-nominal'],
+  blurb: 'Issue your first bond. Then rates rise and the price moves.',
+  concepts: ['bond-basics', 'bond-price', 'premium-discount', 'bond-semiannual', 'price-yield', 'ytm', 'real-nominal'],
   sessions: [
     {
       id: 'a2s1',
@@ -45,8 +45,8 @@ export const ACT_2: Act = {
     },
     {
       id: 'a2s2',
-      title: 'Rates rise, the rating falls',
-      blurb: 'Watch prices drop, find a hidden yield, and survive a downgrade.',
+      title: 'Rates rise, prices fall',
+      blurb: 'Watch prices drop, find a hidden yield, and see what real rates are.',
       parts: [
         {
           kind: 'story',
@@ -65,17 +65,6 @@ export const ACT_2: Act = {
         },
         { kind: 'lesson', concepts: ['ytm'] },
         { kind: 'problem', problem: 'bond-ytm' },
-        {
-          kind: 'story',
-          scene: 'An email, 7.02 a.m.',
-          beats: [
-            { who: 'narrator', text: 'Subject: Rating action. Atelier Noor cut from BBB to BB+. Outlook negative.' },
-            { who: 'rupert', mood: 'worried', text: 'Ah. That’s… below the line. Some of your investors aren’t allowed to hold you any more.' },
-          ],
-        },
-        { kind: 'lesson', concepts: ['credit-risk'] },
-        { kind: 'problem', problem: 'ratings' },
-        { kind: 'problem', problem: 'why-pay-more' },
         { kind: 'lesson', concepts: ['real-nominal'] },
         { kind: 'problem', problem: 'real-rate' },
         {
@@ -101,7 +90,7 @@ export const ACT_2: Act = {
       { problem: 'semi-bond', params: { face: 1000, coupon: 7, years: 7, y: 4 } },
       { problem: 'rate-rise', params: { face: 1000, coupon: 6, years: 10, y2: 8, held: 50 } },
       { problem: 'real-return-2y', params: { r: 8, i1: 3, i2: 5 } },
-      { problem: 'why-pay-more' },
+      { problem: 'bond-ytm' },
     ],
     paper: [
       { ref: 'Ch3 P1', note: 'Coupon rate, price and yield when yields rise.' },

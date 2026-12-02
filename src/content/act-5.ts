@@ -8,7 +8,7 @@ export const ACT_5: Act = {
   lecture: 'Lecture 6',
   chapters: 'BMA Ch7–8',
   blurb: 'The house has spare cash. How should it be invested, and what is risk worth?',
-  concepts: ['returns', 'risk-premium', 'spread-risk', 'covariance', 'portfolio-risk', 'diversification', 'beta', 'capm', 'capital-allocation', 'market-efficiency'],
+  concepts: ['returns', 'risk-premium', 'spread-risk', 'covariance', 'portfolio-risk', 'diversification', 'beta', 'capm'],
   sessions: [
     {
       id: 'a5s1',
@@ -105,29 +105,17 @@ export const ACT_5: Act = {
     {
       id: 'a5s4',
       title: 'The right mix',
-      blurb: 'Market plus risk-free, who’s efficient, and why charts don’t work.',
+      blurb: 'Which portfolios are efficient, and where the surplus goes.',
       parts: [
         {
           kind: 'story',
           scene: 'Merchant’s Quay Bank · a quiet counter',
           beats: [
-            { who: 'aoife', text: 'You can lend to us at the risk-free rate, or borrow from us. So who needs to pick shares at all?' },
-            { who: 'margaux', text: 'Exactly. Everyone holds the market and some risk-free. The only choice is how much of each.' },
+            { who: 'aoife', text: 'Eight portfolios crossed my desk this morning. Some of them make no sense at all.' },
+            { who: 'margaux', text: 'Then let’s find the ones nobody should hold: anything beaten on both return and risk.' },
           ],
         },
-        { kind: 'lesson', concepts: ['capital-allocation'] },
-        { kind: 'problem', problem: 'mix-risk-free' },
         { kind: 'problem', problem: 'efficient-or-not' },
-        {
-          kind: 'story',
-          beats: [
-            { who: 'theo', text: 'But I can read a chart. This one’s about to go up.' },
-            { who: 'margaux', text: 'If it were that easy, everyone would already have bought it.' },
-          ],
-        },
-        { kind: 'lesson', concepts: ['market-efficiency'] },
-        { kind: 'problem', problem: 'efficiency-classify' },
-        { kind: 'problem', problem: 'why-no-patterns' },
         {
           kind: 'story',
           beats: [
@@ -143,14 +131,14 @@ export const ACT_5: Act = {
     title: 'The investment committee',
     intro: [
       { who: 'narrator', text: 'Year-end. The committee meets to approve the portfolio, and Margaux has put her papers away.' },
-      { who: 'margaux', text: 'Treasury bills pay 3%. The market is expected to return 10%. Six questions: required returns, an implied beta, a portfolio, a mix, and a short explanation. No help.' },
+      { who: 'margaux', text: 'Treasury bills pay 3%. The market is expected to return 10%. Six questions: required returns, an implied beta, a portfolio, a portfolio beta, and a short explanation. No help.' },
     ],
     problems: [
       { problem: 'required-return', params: { rf: 3, rm: 10, beta: 1.3, expected: 11.5 } },
       { problem: 'required-return', params: { rf: 3, rm: 10, beta: 0.6, expected: 8 } },
       { problem: 'implied-beta', params: { rf: 3, rm: 10, r: 9.5 } },
       { problem: 'scrooge-portfolio' },
-      { problem: 'mix-risk-free' },
+      { problem: 'portfolio-beta' },
       { problem: 'why-not-all-risk' },
     ],
     paper: [

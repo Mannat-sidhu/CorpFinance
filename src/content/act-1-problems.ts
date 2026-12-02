@@ -2,7 +2,7 @@
 import * as fin from '../engine/finance';
 import { eur, pct } from '../engine/format';
 import { pickInt, pickOne, pickRate } from '../engine/rng';
-import type { ClassifyProblem, Problem } from '../engine/types';
+import type { Problem } from '../engine/types';
 import { dec, defineCalc, onePlus, range, rd, roundTo, w0, w2, w4 } from './helpers';
 
 const ordinal = (n: number) => {
@@ -16,101 +16,6 @@ const yearsWord = (n: number) => ['zero', 'one', 'two', 'three', 'four', 'five',
 
 // ---------------------------------------------------------------- classification exercises
 
-export const assetsClassify: ClassifyProblem = {
-  kind: 'classify',
-  id: 'assets-classify',
-  title: 'Taking stock',
-  host: 'margaux',
-  concept: 'real-financial',
-  prompt: ['I’m drawing up our first balance sheet. Help me sort it: real asset or financial asset?'],
-  categories: [
-    { id: 'real', label: 'Real asset' },
-    { id: 'financial', label: 'Financial asset' },
-  ],
-  show: 5,
-  items: [
-    { text: 'The studio’s industrial sewing machines', category: 'real', why: 'Machines produce goods, and so produce cash.' },
-    { text: 'A €10,000 government bond the house holds', category: 'financial', why: 'A bond is a claim on the government’s future payments.' },
-    { text: 'The shares Idris received for his €90,000', category: 'financial', why: 'Shares are claims on the house’s real assets and the cash they produce.' },
-    { text: 'The Atelier Noor name and its print archive', category: 'real', why: 'Intangible, but it produces cash through sales and licensing: a real asset.' },
-    { text: 'Bolts of silk in the stockroom', category: 'real', why: 'Materials used to make goods are real assets.' },
-    { text: 'Shares in a listed luxury group, bought with spare cash', category: 'financial', why: 'A share is a claim on another company’s real assets.' },
-    { text: 'A loan the house made to a supplier', category: 'financial', why: 'For the lender, a loan is a claim on the borrower: a financial asset.' },
-    { text: 'The studio’s cutting tables and steam presses', category: 'real', why: 'Equipment that produces goods is a real asset.' },
-  ],
-};
-
-export const decisionsClassify: ClassifyProblem = {
-  kind: 'classify',
-  id: 'decisions-classify',
-  title: 'Two kinds of decision',
-  host: 'margaux',
-  concept: 'invest-finance',
-  prompt: ['Here\u2019s what\u2019s on my desk this month. Which are investment decisions, and which are financing decisions?'],
-  categories: [
-    { id: 'investment', label: 'Investment decision' },
-    { id: 'financing', label: 'Financing decision' },
-  ],
-  show: 5,
-  items: [
-    { text: 'Buying a laser cutter for the studio', category: 'investment', why: 'Choosing a real asset to buy.' },
-    { text: 'Taking out a bank loan', category: 'financing', why: 'Deciding where the money comes from: debt.' },
-    { text: 'Selling 10% of the shares to an angel investor', category: 'financing', why: 'Raising money by selling equity.' },
-    { text: 'Opening a second boutique in Cork', category: 'investment', why: 'Committing money to a real asset expected to produce cash.' },
-    { text: 'Issuing a bond to raise money for a warehouse', category: 'financing', why: 'Issuing a bond is borrowing, whatever the money is for.' },
-    { text: 'Developing a new handbag line', category: 'investment', why: 'Spending now on something expected to produce future cash.' },
-    { text: 'Asking Idris to put in more equity', category: 'financing', why: 'Raising money from shareholders.' },
-  ],
-};
-
-export const goalsTrueFalse: ClassifyProblem = {
-  kind: 'classify',
-  id: 'goals-true-false',
-  title: 'What the house is for',
-  host: 'margaux',
-  concept: 'shareholder-value',
-  prompt: ['Quick round before we open the doors. True or false?'],
-  categories: [
-    { id: 'true', label: 'True' },
-    { id: 'false', label: 'False' },
-  ],
-  show: 5,
-  items: [
-    { concept: 'shareholder-value', text: 'The financial manager’s goal is to maximise the value of the owners’ stake.', category: 'true', why: 'Maximising shareholder value is the module’s stated objective.' },
-    { concept: 'shareholder-value', text: 'The bank, staff and suppliers have fixed claims, so extra value created goes to the shareholders.', category: 'true', why: 'Shareholders are the residual claimants.' },
-    { concept: 'shareholder-value', text: 'Maximising this year’s accounting profit is always the same as maximising shareholder value.', category: 'false', why: 'Profit ignores when cash arrives and how risky it is.' },
-    { concept: 'shareholder-value', text: 'Corporate finance records the effects of past transactions.', category: 'false', why: 'That is accounting. Finance is about decisions for the future.' },
-    { concept: 'opportunity-cost', text: 'If the house has spare cash, using it on a project costs nothing.', category: 'false', why: 'The cash could earn a return elsewhere: that is its opportunity cost.' },
-    { concept: 'opportunity-cost', text: 'A euro today is worth more than a euro next year, because it can be invested to earn interest.', category: 'true', why: 'This is the time value of money.' },
-    { concept: 'opportunity-cost', text: 'A project is worth doing if it earns more than investors could earn elsewhere at the same risk.', category: 'true', why: 'That return elsewhere is the opportunity cost of capital.' },
-    { concept: 'opportunity-cost', text: 'The opportunity cost of capital is the interest rate the house pays on its overdraft.', category: 'false', why: 'It is the return given up on investments of similar risk.' },
-  ],
-};
-
-export const agencyClassify: ClassifyProblem = {
-  kind: 'classify',
-  id: 'agency-classify',
-  title: 'Who is the house working for?',
-  host: 'margaux',
-  concept: 'agency',
-  prompt: ['I\u2019ve been through the expense claims and the board minutes. Sort these for me.'],
-  categories: [
-    { id: 'type1', label: 'Type I problem' },
-    { id: 'type2', label: 'Type II problem' },
-    { id: 'cost', label: 'Cost of controlling it' },
-  ],
-  show: 6,
-  items: [
-    { text: 'Theo books first-class flights to a fabric fair a train ride away.', category: 'type1', why: 'A manager spending owners’ money on himself: managers v. shareholders.' },
-    { text: 'Theo pushes for a bigger studio for him to run, though the numbers don’t add up.', category: 'type1', why: 'Empire-building: the manager’s power over the owners’ value.' },
-    { text: 'Theo wants deals that bring in cash this year, because his bonus depends on it.', category: 'type1', why: 'His pay rewards short-term cash, not shareholder value.' },
-    { text: 'Idris, with 60% of the votes, makes the house buy linen from his own mill at above-market prices.', category: 'type2', why: 'A large shareholder benefiting at the small shareholders’ expense.' },
-    { text: 'Idris votes himself a “consulting fee” that the other shareholders opposed.', category: 'type2', why: 'Large v. small shareholders: Type II.' },
-    { text: 'Paying an auditor to check Theo’s expense claims.', category: 'cost', why: 'Spending to reduce the conflict is an indirect agency cost.' },
-    { text: 'Appointing an independent director to review deals with Idris’s firms.', category: 'cost', why: 'Monitoring costs money: an indirect agency cost.' },
-  ],
-};
-
 // ---------------------------------------------------------------- PV and NPV
 
 export const savingsNote = defineCalc({
@@ -119,7 +24,6 @@ export const savingsNote = defineCalc({
   title: 'The broker’s note',
   host: 'margaux',
   concept: 'pv-fv',
-  uses: ['opportunity-cost'],
   base: { F: 10000, T: 5, r: 5, price: 8000 },
   vary: (rng) => {
     const F = pickInt(rng, 5000, 20000, 1000);
@@ -199,7 +103,7 @@ export const laserCutter = defineCalc({
   title: 'The laser cutter',
   host: 'margaux',
   concept: 'npv',
-  uses: ['pv-fv', 'opportunity-cost'],
+  uses: ['pv-fv'],
   base: { cost: 23000, saving: 9000, years: 3, r: 4 },
   vary: (rng) => ({
     cost: pickInt(rng, 18000, 32000, 500),
@@ -362,7 +266,7 @@ export const royaltySale = defineCalc({
   title: 'The Liffey Rose royalty',
   host: 'theo',
   concept: 'delayed-perpetuity',
-  uses: ['perpetuity', 'agency'],
+  uses: ['perpetuity'],
   base: { C: 10000, r: 8, first: 3, offer: 95000 },
   vary: (rng) => {
     const C = pickInt(rng, 6000, 15000, 500);
@@ -415,7 +319,7 @@ export const royaltySale = defineCalc({
           { id: 'forever', label: 'A payment that lasts forever is worth an unlimited amount' },
         ],
         correctWhy: keep ? 'value-above' : 'value-below',
-        explain: `Worth ${eur(value)} today against an offer of ${eur(offer)}. Theo’s bonus rewards this year’s cash, not value: a Type I agency problem.`,
+        explain: `Worth ${eur(value)} today against an offer of ${eur(offer)}. Theo’s bonus rewards this year’s cash, not value, so his pitch can’t be taken at face value.`,
       },
       working: [
         `\\text{Value at year ${first - 1}: } \\frac{C}{r} = \\frac{${w0(C)}}{${rd(r)}} = ${w2(atPrev)}`,
@@ -450,7 +354,6 @@ export const idrisRoyalty = defineCalc({
   title: 'Idris’s offer',
   host: 'idris',
   concept: 'growing-perpetuity',
-  uses: ['agency'],
   base: { C0: 10000, g: 5, r: 10, offer: 180000, basis: 'last' as 'last' | 'next' },
   vary: (rng) => {
     const C0 = pickInt(rng, 5000, 15000, 500);
@@ -514,7 +417,7 @@ export const idrisRoyalty = defineCalc({
           { id: 'first', label: `The first royalty is only ${eur(C0)}, far below the offer` },
         ],
         correctWhy: keep ? 'value-above' : 'value-below',
-        explain: `Worth ${eur(value)} against ${eur(offer)}. ${keep ? 'Selling cheaply to a controlling shareholder’s own firm is a Type II agency problem.' : 'This time the offer is generous; agency problems are about who gains, so check the numbers.'}`,
+        explain: `Worth ${eur(value)} against ${eur(offer)}. ${keep ? 'That is well below what the licence is worth, so the sale shouldn’t go ahead.' : 'This time the offer is generous, so check the numbers before you object.'}`,
       },
       working: [
         ...(basis === 'last' ? [`C_{1} = C_{0}(1 + g) = ${w0(C0)} \\times ${onePlus(g)} = ${w2(C1)}`] : []),
@@ -1257,10 +1160,6 @@ export const houseMortgage = defineCalc({
 });
 
 export const ACT1_PROBLEMS: Problem[] = [
-  assetsClassify,
-  decisionsClassify,
-  goalsTrueFalse,
-  agencyClassify,
   savingsNote,
   laserCutter,
   designPrize,

@@ -122,7 +122,7 @@ export const riskAdjustedChoice: CalcProblem = defineCalc({
       ],
       ask: 'By how much does Project A’s NPV exceed Project B’s (negative if it doesn’t)? Which project, if either, should be funded?',
       timeline: ruler(3),
-      formula: { options: ['npv-sum', 'capm', 'annuity', 'pi'], correct: 'npv-sum', accept: ['annuity'], explain: 'Each project is valued at its own required return: CAPM for the rate, then the NPV of the cash flows.' },
+      formula: { options: ['npv-sum', 'capm', 'annuity', 'payback'], correct: 'npv-sum', accept: ['annuity'], explain: 'Each project is valued at its own required return: CAPM for the rate, then the NPV of the cash flows.' },
       inputs: [
         { key: 'rA', symbol: 'r_{A}', label: 'Discount rate for A', unit: 'pct', expected: rA, explain: `${pct(rf)} + ${a.beta} × (${pct(rm)} − ${pct(rf)}) = ${pct(rA, 2)}.` },
         { key: 'rB', symbol: 'r_{B}', label: 'Discount rate for B', unit: 'pct', expected: rB, explain: `${pct(rf)} + ${b.beta} × (${pct(rm)} − ${pct(rf)}) = ${pct(rB, 2)}.` },
@@ -218,63 +218,6 @@ export const capmGordon: CalcProblem = defineCalc({
 });
 
 // ---------------------------------------------------------------- growing cash flows, ranked by PI (I + IV)
-
-export const growingPi: CalcProblem = defineCalc({
-  kind: 'calc',
-  id: 'growing-pi',
-  title: 'Growing cash, rationed budget',
-  host: 'narrator',
-  concept: 'profitability-index',
-  uses: ['growing-annuity', 'npv'],
-  integrated: true,
-  base: { cost: 400000, C1: 90000, g: 4, T: 6, r: 10, rival: 0.1 },
-  vary: (rng) => {
-    const C1 = pickInt(rng, 40, 140, 10) * 1000;
-    const g = pickRate(rng, 2, 6, 0.5);
-    const T = pickInt(rng, 4, 8);
-    const r = pickRate(rng, 7, 13, 1);
-    const pv = fin.growingAnnuity(C1, r / 100, g / 100, T);
-    const cost = roundTo(pv * pickOne(rng, [0.8, 0.9, 1.0]), 5000);
-    const pi = (pv - cost) / cost;
-    return { cost, C1, g, T, r, rival: Math.round((pi + pickOne(rng, [-0.06, 0.05, 0.08])) * 100) / 100 };
-  },
-  build: ({ cost, C1, g, T, r, rival }) => {
-    const pv = fin.growingAnnuity(C1, r / 100, g / 100, T);
-    const npv = pv - cost;
-    const pi = npv / cost;
-    return make({
-      prompt: [
-        `A workshop expansion costs ${eur(cost)} now. It will bring in ${eur(C1)} at the end of the first year, and each year’s cash will be ${pct(g)} more than the year before, for ${word(T)} years in all. The cost of capital is ${pct(r)}.`,
-        `The budget allows only one project this year. The rival project is expected to add ${eur(rival, 2)} of value for every euro of its cost. The expansion would also raise the premises’ insurance bill by 3%.`,
-      ],
-      ask: 'How much value does the expansion add per euro of its cost? Should it be ranked above the rival project?',
-      timeline: ruler(T),
-      formula: { options: ['pi', 'growing-annuity', 'npv-sum', 'irr'], correct: 'pi', explain: 'PI = NPV ÷ cost. The NPV needs the present value of a growing annuity: C₁ ÷ (r − g) × (1 − ((1 + g) ÷ (1 + r))^T).' },
-      inputs: [
-        { key: 'pv', symbol: 'PV', label: 'Present value of the cash flows', unit: 'eur', expected: pv, explain: `Growing annuity: ${eur(C1)} growing at ${pct(g)} for ${T} years at ${pct(r)} = ${eur(pv, 2)}.` },
-        { key: 'cost', symbol: 'I', label: 'Cost', unit: 'eur', expected: cost, explain: 'The investment today.' },
-      ],
-      solve: (v) => (v.pv - v.cost) / v.cost,
-      answer: { label: 'Value added per euro of cost', unit: 'number', explain: `NPV ${eur(npv, 2)} ÷ ${eur(cost)} = ${w2(pi)}.`, tolerance: 0.01 },
-      decision: {
-        question: `Rank it above the rival (${eur(rival, 2)} per euro)?`,
-        options: yesNo('Yes', 'No'),
-        correct: pi > rival ? 'yes' : 'no',
-        why: [
-          { id: 'higher', label: 'With one budget, the project with the higher PI gives more NPV per euro' },
-          { id: 'lower', label: 'Its PI is lower, so it gives less NPV per euro' },
-          { id: 'npv', label: 'Its NPV is positive' },
-        ],
-        correctWhy: pi > rival ? 'higher' : 'lower',
-        explain: `PI ${w2(pi)} against ${rival}.`,
-      },
-      working: [`PV = \\frac{${w0(C1)}}{${rd(r)} - ${rd(g)}}\\left(1 - \\frac{${onePlus(g)}^{${T}}}{${onePlus(r)}^{${T}}}\\right) = ${w2(pv)}`, `PI = \\frac{${w2(pv)} - ${w0(cost)}}{${w0(cost)}} = ${w2(pi)}`],
-      hints,
-      news: 'Integrated question.',
-      cfoLine: `PI ${w2(pi)}.`,
-    });
-  },
-});
 
 // ---------------------------------------------------------------- dividends that start late (I + III)
 
@@ -392,5 +335,5 @@ export const realCapm: CalcProblem = defineCalc({
   },
 });
 
-export const INTEGRATED_PROBLEMS: Problem[] = [capmProjectNpv, riskAdjustedChoice, capmGordon, growingPi, delayedDividend, realCapm];
+export const INTEGRATED_PROBLEMS: Problem[] = [capmProjectNpv, riskAdjustedChoice, capmGordon, delayedDividend, realCapm];
 

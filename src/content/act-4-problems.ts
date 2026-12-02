@@ -435,7 +435,7 @@ export const incrementalIrr = defineCalc({
         ],
         explain: 'The difference: extra cost today, extra cash in years 1 and 2.',
       },
-      formula: { options: ['incremental-irr', 'irr', 'npv-sum', 'pi'], correct: 'incremental-irr', explain: 'For either-or projects, take the IRR of the difference in cash flows.' },
+      formula: { options: ['incremental-irr', 'irr', 'npv-sum', 'payback'], correct: 'incremental-irr', explain: 'For either-or projects, take the IRR of the difference in cash flows.' },
       inputs: [
         { key: 'd0', symbol: '\\Delta C_{0}', label: 'Extra cost today', unit: 'eur', expected: diff[0], explain: `${w0(big[0])} − (${w0(small[0])}).`, signless: true },
         { key: 'd1', symbol: '\\Delta C_{1}', label: 'Extra cash, year 1', unit: 'eur', expected: diff[1], explain: `${w0(big[1])} − ${w0(small[1])}.` },
@@ -692,7 +692,7 @@ export const makeOrBuy = defineCalc({
         ],
         explain: `Machine, write-off tax saving and working capital at year 0; savings in years 1 to ${years}; working capital back at year ${years}.`,
       },
-      formula: { options: ['npv-sum', 'annuity', 'payback', 'pi'], correct: 'npv-sum', explain: 'Bring every after-tax cash flow to today: the annuity of savings plus the one-off flows.' },
+      formula: { options: ['npv-sum', 'annuity', 'payback', 'irr'], correct: 'npv-sum', explain: 'Bring every after-tax cash flow to today: the annuity of savings plus the one-off flows.' },
       inputs: [
         { key: 'S', symbol: 'S', label: 'After-tax saving a year', unit: 'eur', expected: after, explain: `${w0(units)} × ${w2(buy - make)} × (1 − ${rd(tax)}) = ${eur(after)}.` },
         { key: 'M', symbol: 'M', label: 'Machine cost', unit: 'eur', expected: machine, explain: 'Paid today.', signless: true },
@@ -744,115 +744,6 @@ export const makeOrBuy = defineCalc({
         reject: { valueDelta: 0, news: pos ? `Kenji’s plan rejected, giving up ${eur(value)}.` : 'Kenji’s plan rejected. Correctly.' },
       },
       cfoLine: `Make-or-buy NPV ${eur(value)} with working capital counted.`,
-    };
-  },
-});
-
-interface RationParams {
-  budget: number;
-  a: { name: string; cost: number; npv: number };
-  b: { name: string; cost: number; npv: number };
-  c: { name: string; cost: number; npv: number };
-}
-
-export const capitalRationing = defineCalc({
-  kind: 'calc',
-  id: 'capital-rationing',
-  title: 'Only €300,000 to spend',
-  host: 'margaux',
-  concept: 'profitability-index',
-  uses: ['npv'],
-  base: {
-    budget: 300000,
-    a: { name: 'Leather workshop', cost: 300000, npv: 90000 },
-    b: { name: 'Button machine', cost: 150000, npv: 60000 },
-    c: { name: 'Scarf line', cost: 150000, npv: 50000 },
-  } as RationParams,
-  vary: (rng) => {
-    const half = pickInt(rng, 100, 250, 10) * 1000;
-    return {
-      budget: half * 2,
-      a: { name: 'Leather workshop', cost: half * 2, npv: roundTo(half * 2 * pickRate(rng, 0.2, 0.45, 0.05), 1000) },
-      b: { name: 'Button machine', cost: half, npv: roundTo(half * pickRate(rng, 0.15, 0.45, 0.05), 1000) },
-      c: { name: 'Scarf line', cost: half, npv: roundTo(half * pickRate(rng, 0.1, 0.4, 0.05), 1000) },
-    };
-  },
-  build: ({ budget, a, b, c }) => {
-    const pis = [a, b, c].map((p) => p.npv / p.cost);
-    const pairBest = b.npv + c.npv > a.npv;
-    const best = Math.max(a.npv, b.npv + c.npv);
-    return {
-      prompt: [
-        'Three positive-NPV projects, and only ' + eur(budget) + ' to spend this year. Each is all-or-nothing.',
-        `${a.name}: costs ${eur(a.cost)}, NPV ${eur(a.npv)}. ${b.name}: costs ${eur(b.cost)}, NPV ${eur(b.npv)}. ${c.name}: costs ${eur(c.cost)}, NPV ${eur(c.npv)}.`,
-      ],
-      ask: 'What is the most NPV we can get within the budget? Which projects?',
-      timeline: {
-        unit: 'year',
-        show: 2,
-        streams: [
-          { id: 'a', label: `${a.name} cost`, periods: [0], direction: 'out' },
-          { id: 'b', label: `${b.name} cost`, periods: [0], direction: 'out' },
-          { id: 'c', label: `${c.name} cost`, periods: [0], direction: 'out' },
-        ],
-        explain: 'All three costs fall today, and the budget is today’s.',
-      },
-      formula: { options: ['pi', 'npv-sum', 'irr', 'payback'], correct: 'pi', explain: 'With a budget limit, rank by NPV per euro invested.' },
-      inputs: [
-        { key: 'B', symbol: 'B', label: 'Budget', unit: 'eur', expected: budget, explain: 'This year.' },
-        { key: 'Ca', symbol: 'I_{A}', label: `${a.name}: cost`, unit: 'eur', expected: a.cost, explain: '' },
-        { key: 'Na', symbol: 'NPV_{A}', label: `${a.name}: NPV`, unit: 'eur', expected: a.npv, explain: '' },
-        { key: 'Cb', symbol: 'I_{B}', label: `${b.name}: cost`, unit: 'eur', expected: b.cost, explain: '' },
-        { key: 'Nb', symbol: 'NPV_{B}', label: `${b.name}: NPV`, unit: 'eur', expected: b.npv, explain: '' },
-        { key: 'Cc', symbol: 'I_{C}', label: `${c.name}: cost`, unit: 'eur', expected: c.cost, explain: '' },
-        { key: 'Nc', symbol: 'NPV_{C}', label: `${c.name}: NPV`, unit: 'eur', expected: c.npv, explain: '' },
-      ],
-      solve: (v) => {
-        const ps = [
-          [v.Ca, v.Na],
-          [v.Cb, v.Nb],
-          [v.Cc, v.Nc],
-        ];
-        let bestV = 0;
-        for (let m = 1; m < 8; m++) {
-          const pick = ps.filter((_, i) => m & (1 << i));
-          const cost = pick.reduce((s, p) => s + p[0], 0);
-          if (cost <= v.B + 1e-6) bestV = Math.max(bestV, pick.reduce((s, p) => s + p[1], 0));
-        }
-        return bestV;
-      },
-      answer: { label: 'Most NPV within budget', unit: 'eur', explain: `PIs: ${[a, b, c].map((p, i) => `${p.name} ${w2(pis[i])}`).join(', ')}. Best: ${eur(best)}.` },
-      decision: {
-        question: 'Which do we fund?',
-        options: [
-          { id: 'a', label: `${a.name} alone` },
-          { id: 'bc', label: `${b.name} + ${c.name}` },
-        ],
-        correct: pairBest ? 'bc' : 'a',
-        why: [
-          { id: 'pi', label: 'With a budget limit, rank by NPV per euro invested (the profitability index)' },
-          { id: 'biggest', label: 'Always pick the project with the highest NPV' },
-          { id: 'all', label: 'Take every positive-NPV project' },
-        ],
-        correctWhy: 'pi',
-        explain: `${pairBest ? `${b.name} + ${c.name} give ${eur(b.npv + c.npv)}` : `${a.name} gives ${eur(a.npv)}`}, the most NPV the budget can buy.`,
-      },
-      working: [
-        `PI = \\frac{NPV}{I}: \\quad ${[a, b, c].map((p, i) => `${p.name.split(' ')[0]} = ${w2(pis[i])}`).join(',\\ ')}`,
-        `\\text{${a.name}}: ${w0(a.npv)} \\quad \\text{v.} \\quad \\text{${b.name} + ${c.name}}: ${w0(b.npv + c.npv)}`,
-      ],
-      hints: {
-        timeline: 'Every cost lands today.',
-        formula: 'NPV per euro invested.',
-        inputs: 'Seven numbers, all in the brief.',
-        answer: 'Work out each PI, fund from the top, check the budget.',
-        decision: 'Biggest NPV isn’t the question. Most NPV for the budget is.',
-      },
-      outcomes: {
-        a: { valueDelta: 0, news: `Funded the ${a.name.toLowerCase()}: NPV ${eur(a.npv)}.` },
-        bc: { valueDelta: 0, news: `Funded the ${b.name.toLowerCase()} and the ${c.name.toLowerCase()}: NPV ${eur(b.npv + c.npv)}.` },
-      },
-      cfoLine: `Capital rationing: best NPV within ${eur(budget)} is ${eur(best)}.`,
     };
   },
 });
@@ -912,60 +803,6 @@ export const paybackPeriod = defineCalc({
   },
 });
 
-export const piPair = defineCalc({
-  kind: 'calc',
-  id: 'pi-pair',
-  title: 'Money for only one',
-  host: 'margaux',
-  concept: 'profitability-index',
-  base: { x: { cost: 24000, npv: fin.npv(0.12, [-24000, 6000, 9500, 28000, -900]) }, y: { cost: 15000, npv: fin.npv(0.12, [-15000, 2500, 14000, -2200, 7000]) } },
-  vary: (rng) => ({ x: { cost: pickInt(rng, 10, 30, 1) * 1000, npv: pickInt(rng, 1, 15, 1) * 1000 }, y: { cost: pickInt(rng, 10, 30, 1) * 1000, npv: pickInt(rng, 1, 15, 1) * 1000 } }),
-  build: ({ x, y }) => {
-    const pix = x.npv / x.cost;
-    const piy = y.npv / y.cost;
-    const pickX = pix >= piy;
-    return {
-      prompt: [`Capital is rationed. Project X costs ${eur(x.cost)} with an NPV of ${eur(x.npv, 2)}. Project Y costs ${eur(y.cost)} with an NPV of ${eur(y.npv, 2)}.`],
-      ask: 'What is Project X’s profitability index? Which project gets the money?',
-      timeline: {
-        unit: 'year',
-        show: 1,
-        streams: [
-          { id: 'x', label: 'Project X cost', periods: [0], direction: 'out' },
-          { id: 'y', label: 'Project Y cost', periods: [0], direction: 'out' },
-        ],
-        explain: 'Both investments are made today.',
-      },
-      formula: { options: ['pi', 'npv-sum', 'payback', 'arr'], correct: 'pi', explain: 'NPV per euro invested.' },
-      inputs: [
-        { key: 'N', symbol: 'NPV_{X}', label: 'NPV of X', unit: 'eur', expected: x.npv, explain: 'Given.' },
-        { key: 'I', symbol: 'I_{X}', label: 'Investment in X', unit: 'eur', expected: x.cost, explain: 'Given.' },
-      ],
-      solve: (v) => v.N / v.I,
-      answer: { label: 'PI of Project X', unit: 'number', explain: `${w0(x.npv)} ÷ ${w0(x.cost)} = ${w2(pix)}. (Y: ${w2(piy)}.)`, tolerance: 0.005 },
-      decision: {
-        question: 'Which project gets the money?',
-        options: [
-          { id: 'x', label: 'Project X' },
-          { id: 'y', label: 'Project Y' },
-        ],
-        correct: pickX ? 'x' : 'y',
-        why: [
-          { id: 'pi', label: 'It has the higher profitability index' },
-          { id: 'cheap', label: 'It is the cheaper project' },
-          { id: 'payback', label: 'It pays back faster' },
-        ],
-        correctWhy: 'pi',
-        explain: `PI X ${w2(pix)}, PI Y ${w2(piy)}.`,
-      },
-      working: [`PI_{X} = \\frac{${w2(x.npv)}}{${w0(x.cost)}} = ${w2(pix)},\\quad PI_{Y} = \\frac{${w2(y.npv)}}{${w0(y.cost)}} = ${w2(piy)}`],
-      hints: { timeline: 'Both costs today.', formula: 'NPV per euro.', inputs: 'Two numbers for X.', answer: 'NPV ÷ investment.', decision: 'Higher PI.' },
-      outcomes: { x: { valueDelta: 0, news: 'Project X funded.' }, y: { valueDelta: 0, news: 'Project Y funded.' } },
-      cfoLine: `PI: X ${w2(pix)}, Y ${w2(piy)}.`,
-    };
-  },
-});
-
 export const irrUsable: BriefProblem = {
   kind: 'brief',
   id: 'irr-usable',
@@ -998,8 +835,6 @@ export const ACT4_PROBLEMS: Problem[] = [
   cashFlowOrNot,
   handbagWorksheet,
   makeOrBuy,
-  capitalRationing,
   paybackPeriod,
-  piPair,
   irrUsable,
 ];

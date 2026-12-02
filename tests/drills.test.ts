@@ -21,7 +21,7 @@ describe('homework answers match known and hand-checked values', () => {
 
 describe('mixed bag answers match an independent calculation', () => {
   const cases: Record<string, number[]> = {
-    ear: [12.4596, 12.5721], growperp: [615384.62, 670769.23], zero: [6], implied: [11, 50.88], capm1: [12.8], pi: [0.4], retire: [379494.23, 35821.57],
+    ear: [12.4596, 12.5721], growperp: [615384.62, 670769.23], zero: [6], implied: [11, 50.88], capm1: [12.8], retire: [379494.23, 35821.57],
     carloan: [772.46, 16606.57, 11.351], deferred: [36371.44], semi: [1070.52, 5.678], pvgo: [10.8, 109.09, 62.94], irrtrap: [20, -9.09], stats: [9, 14.177, 1.4115],
     refix: [1667.5, 263573.71, 1888.32], twograce: [74935.73, 697805.89], spot: [103.83, 3.971], hpr: [896.2, 785.01, -3.258], stage: [4.1016, 58.59, 49.21],
     eac: [32105.74, 28784.81], inflation: [5.769, 202.99, 111.19], minvar: [66.23, 14.98], fullcash: [-1020, 285, 465, -82.36], twoirr: [10, 20], retain: [54.05, -17.37],

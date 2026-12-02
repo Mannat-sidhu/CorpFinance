@@ -4,10 +4,10 @@ import { recordAttempt, recordSpotCheck, introduce } from '../engine/mastery';
 import { addHoldings, holdingsOf } from '../engine/holdings';
 import { addSlips, fixConcept, type NewSlip } from '../engine/slips';
 import { LocalSaveStore, freshSave, type SaveData, type SaveStore } from '../engine/save';
-import { ACTS, CONCEPTS, seedHoldings } from '../content';
+import { ACTS, CONCEPTS, pruneRemoved, seedHoldings } from '../content';
 import type { ConceptId, Outcome, Stage } from '../engine/types';
 
-const store: SaveStore = new LocalSaveStore(seedHoldings);
+const store: SaveStore = new LocalSaveStore(seedHoldings, pruneRemoved);
 
 export type Screen =
   | { name: 'welcome' }

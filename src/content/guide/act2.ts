@@ -66,17 +66,6 @@ export const GUIDE_2: Record<string, Guide> = {
     spot: ['“The bond trades at €x. What is its yield?” Sense check against par: below par means yield above the coupon rate.'],
     check: { q: 'One year left. Price €95, then you receive €105. Yield?', a: '105 ÷ 95 − 1 = 10.53%.' },
   },
-  'credit-risk': {
-    question: 'Why do some borrowers have to promise a higher return?',
-    story: [
-      'A government borrowing in its own currency is very likely to pay. A struggling shop chain might not. Failing to pay what was promised is default.',
-      'Lenders protect themselves by paying less for the risky bond. A lower price for the same promised payments means a higher promised yield.',
-      'The gap between that yield and the yield on a safe bond of the same length is the default premium, or spread. Rating agencies grade borrowers to signal the risk: BBB and above is investment grade, below is high-yield or junk.',
-      'The promised yield is not the expected one. If default happens, you receive less.',
-    ],
-    spot: ['Words such as rating, default, spread, investment grade.'],
-    check: { q: 'Two 5-year bonds yield 3% (government) and 7% (company). What is the 4% gap?', a: 'The default premium investors require for the company’s risk (and its harder resale).' },
-  },
   'real-nominal': {
     question: 'My money grew. Can I actually buy more with it?',
     story: [

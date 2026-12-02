@@ -804,68 +804,6 @@ export const impliedBeta: CalcProblem = defineCalc({
 
 // ---------------------------------------------------------------- capital allocation
 
-export const mixRiskFree: CalcProblem = defineCalc({
-  kind: 'calc',
-  id: 'mix-risk-free',
-  title: 'How much in the market?',
-  host: 'aoife',
-  concept: 'capital-allocation',
-  uses: ['capm', 'portfolio-risk'],
-  base: { rf: 5, rm: 10, sm: 15, kind: 'sd' as 'sd' | 'ret', target: 10 },
-  vary: (rng) => {
-    const rf = pickRate(rng, 2, 6, 0.5);
-    const rm = rf + pickRate(rng, 4, 8, 0.5);
-    const sm = pickInt(rng, 12, 22);
-    const kind = pickOne(rng, ['sd', 'ret'] as const);
-    return { rf, rm, sm, kind, target: kind === 'sd' ? pickInt(rng, 4, 26) : Math.round((rf + pickOne(rng, [0.3, 0.6, 0.9, 1.3, 1.7]) * (rm - rf)) * 10) / 10 };
-  },
-  build: ({ rf, rm, sm, kind, target }) => {
-    const wm = kind === 'sd' ? fin.marketWeightForSd(target, sm) : fin.marketWeightForReturn(target, rf, rm);
-    const w = wm * 100;
-    const borrow = wm > 1;
-    const goal = kind === 'sd' ? `a portfolio standard deviation of ${pct(target)}` : `an expected return of ${pct(target)}`;
-    return make({
-      prompt: [
-        { who: 'aoife', text: `The market portfolio is expected to return ${pct(rm)}, with a standard deviation of ${pct(sm)}. The risk-free rate is ${pct(rf)}, and you can lend or borrow at that rate.` },
-        { who: 'margaux', text: `We’d like ${goal}. How should we split the pot?` },
-      ],
-      ask: 'What share of the money goes in the market portfolio, with the rest risk-free? Do we need to borrow?',
-      timeline: oneYear('Money split: market and risk-free', 'Value after a year', 'One year.'),
-      formula: kind === 'sd'
-        ? { options: ['mix-sd', 'mix-return', 'portfolio-sd', 'capm'], correct: 'mix-sd', explain: 'The risk-free asset adds no risk, so portfolio SD = weight in the market × the market’s SD.' }
-        : { options: ['mix-return', 'mix-sd', 'portfolio-return', 'capm'], correct: 'mix-return', explain: 'Portfolio return = risk-free rate + weight × (market return − risk-free rate); solve for the weight.' },
-      inputs:
-        kind === 'sd'
-          ? [
-              { key: 't', symbol: '\\sigma_{target}', label: 'Target standard deviation', unit: 'pct', expected: target, explain: `${pct(target)}.` },
-              { key: 'sm', symbol: '\\sigma_{m}', label: 'Market standard deviation', unit: 'pct', expected: sm, explain: `${pct(sm)}.` },
-            ]
-          : [
-              { key: 't', symbol: 'R_{target}', label: 'Target return', unit: 'pct', expected: target, explain: `${pct(target)}.` },
-              { key: 'rf', symbol: 'R_{f}', label: 'Risk-free rate', unit: 'pct', expected: rf, explain: `${pct(rf)}.` },
-              { key: 'rm', symbol: 'R_{m}', label: 'Market return', unit: 'pct', expected: rm, explain: `${pct(rm)}.` },
-            ],
-      solve: kind === 'sd' ? (v) => (v.t / v.sm) * 100 : (v) => ((v.t - v.rf) / (v.rm - v.rf)) * 100,
-      answer: { label: 'Share in the market portfolio', unit: 'pct', explain: kind === 'sd' ? `${pct(target)} ÷ ${pct(sm)} = ${pct(w, 1)}.` : `(${pct(target)} − ${pct(rf)}) ÷ (${pct(rm)} − ${pct(rf)}) = ${pct(w, 1)}.`, tolerance: 0.1 },
-      decision: {
-        question: 'Do we need to borrow to do it?',
-        options: yesNo('Yes, borrow at the risk-free rate', 'No, we lend some at the risk-free rate'),
-        correct: borrow ? 'yes' : 'no',
-        why: [
-          { id: 'over', label: 'The weight in the market is above 100%, so the risk-free weight is negative' },
-          { id: 'under', label: 'The weight in the market is below 100%, so the rest earns the risk-free rate' },
-        ],
-        correctWhy: borrow ? 'over' : 'under',
-        explain: `${pct(w, 1)} in the market, ${pct(100 - w, 1)} risk-free${borrow ? ' (a negative weight means borrowing)' : ''}.`,
-      },
-      working: kind === 'sd' ? [`w_{m} = \\frac{${target}}{${sm}} = ${w4(wm)}`, `w_{rf} = 1 - ${w4(wm)} = ${w4(1 - wm)}`] : [`w_{m} = \\frac{${target} - ${rf}}{${rm} - ${rf}} = ${w4(wm)}`, `w_{rf} = 1 - ${w4(wm)} = ${w4(1 - wm)}`],
-      hints: { timeline: 'One year.', formula: kind === 'sd' ? 'Risk-free has no risk.' : 'Return is linear in the weight.', inputs: kind === 'sd' ? 'Two numbers.' : 'Three numbers.', answer: kind === 'sd' ? 'Target risk ÷ market risk.' : 'Extra return wanted ÷ the market premium.', decision: 'Is the weight above 100%?' },
-      news: `${pct(w, 1)} goes in the market portfolio.`,
-      cfoLine: `Market weight ${pct(w, 1)}.`,
-    });
-  },
-});
-
 // ---------------------------------------------------------------- sorting and written answers
 
 export const diversifyClassify: ClassifyProblem = {
@@ -930,7 +868,7 @@ export const efficientOrNot: ClassifyProblem = {
   id: 'efficient-or-not',
   title: 'Efficient or not?',
   host: 'rupert',
-  concept: 'capital-allocation',
+  concept: 'portfolio-risk',
   prompt: ['Eight portfolios on my desk. A portfolio is efficient if nothing else gives more return for the same risk, or the same return for less risk. Which are which?'],
   categories: [
     { id: 'efficient', label: 'Efficient' },
@@ -945,50 +883,6 @@ export const efficientOrNot: ClassifyProblem = {
       why: FLAGS[i] ? 'Nothing offers more return for no more risk.' : `Portfolio ${beater![0]} offers ${beater![1] > r ? 'a higher return' : 'the same return'} with ${beater![2] < sd ? 'less risk' : 'no more risk'}.`,
     };
   }),
-};
-
-export const efficiencyClassify: ClassifyProblem = {
-  kind: 'classify',
-  id: 'efficiency-classify',
-  title: 'Which kind of efficiency?',
-  host: 'celine',
-  concept: 'market-efficiency',
-  prompt: ['Researchers have tested whether markets are efficient. For each piece of evidence, which form of efficiency does it speak to?'],
-  categories: [
-    { id: 'weak', label: 'Weak form' },
-    { id: 'semi', label: 'Semi-strong form' },
-    { id: 'strong', label: 'Strong form' },
-  ],
-  show: 6,
-  items: [
-    { text: 'Price changes from one day to the next are uncorrelated', category: 'weak', why: 'Past prices don’t help predict future prices: a random walk.' },
-    { text: 'Chart patterns can’t be used to make money', category: 'weak', why: 'Past price information is already in today’s price.' },
-    { text: 'A bid is announced and the target’s share price jumps that day, then stops moving', category: 'semi', why: 'Public news is reflected in the price immediately.' },
-    { text: 'Prices react within minutes to a profit announcement', category: 'semi', why: 'Public information is quickly in the price.' },
-    { text: 'Professional fund managers do no better than the index on average', category: 'strong', why: 'Even careful analysis and inside knowledge don’t beat the market.' },
-    { text: 'Managers with private information fail to earn extra returns', category: 'strong', why: 'All information, even private, is already reflected.' },
-  ],
-};
-
-export const whyNoPatterns: BriefProblem = {
-  kind: 'brief',
-  id: 'why-no-patterns',
-  title: 'Why can’t charts beat the market?',
-  host: 'theo',
-  concept: 'market-efficiency',
-  prompt: [{ who: 'theo', mood: 'happy', text: 'This share has risen from 40 to 60 and it’ll hit 80. I can see it on the chart!' }],
-  question: 'Explain why past prices cannot be used to predict future prices in an efficient market.',
-  cards: [
-    { text: 'If a pattern predicted rising prices, people would buy now, pushing the price up now.', kind: 'key', why: 'Expected future changes are pushed into today’s price.' },
-    { text: 'That buying removes the money-making opportunity, so the pattern disappears.', kind: 'key', why: 'The opportunity is competed away.' },
-    { text: 'So prices follow a random walk: successive price changes are independent.', kind: 'key', why: 'This is the weak form of market efficiency.' },
-    { text: 'All the information in past prices is already reflected in today’s price.', kind: 'key', why: 'Not tomorrow’s: today’s.' },
-    { text: 'Prices are always equal to their true value.', kind: 'trap', why: 'Efficiency says changes can’t be predicted, not that prices are never wrong.' },
-    { text: 'Past prices contain no information, so they have never been looked at.', kind: 'trap', why: 'The information was used up: that’s why it’s already in the price.' },
-    { text: 'Share prices can both rise and fall.', kind: 'filler', why: 'True, but it doesn’t explain anything.' },
-  ],
-  model:
-    'If past prices contained a pattern that predicted future gains, investors would act on it immediately, buying now and pushing the price up now. That buying competes the opportunity away. As a result all the information in past prices is already reflected in today’s price, and successive price changes are independent: prices follow a random walk. This is the weak form of market efficiency.',
 };
 
 export const ACT5_PROBLEMS: Problem[] = [
@@ -1006,11 +900,8 @@ export const ACT5_PROBLEMS: Problem[] = [
   portfolioBeta,
   requiredReturn,
   impliedBeta,
-  mixRiskFree,
   diversifyClassify,
   whyNotAllRisk,
   efficientOrNot,
-  efficiencyClassify,
-  whyNoPatterns,
 ];
 

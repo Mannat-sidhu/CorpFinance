@@ -30,7 +30,7 @@ export const BLUEPRINT: Blueprint[] = [
     parts: [
       { from: ['semi-bond', 'exam-bond-two-years', 'retail-bond', 'house-bond'], weight: 9 },
       { from: ['exam-ytm-real', 'bond-ytm'], weight: 9 },
-      { from: ['why-pay-more'], weight: 7 },
+      { from: ['rate-rise', 'maturity-risk'], weight: 7 },
     ],
   },
   {
@@ -56,7 +56,7 @@ export const BLUEPRINT: Blueprint[] = [
     chapter: 5,
     parts: [
       { from: ['stock-sd', 'three-states', 'two-stock-cov'], weight: 7 },
-      { from: ['mix-two-stocks', 'scrooge-portfolio', 'exam-target-mix'], weight: 9 },
+      { from: ['mix-two-stocks', 'scrooge-portfolio', 'portfolio-beta'], weight: 9 },
       { from: ['required-return', 'exam-beta-capm', 'implied-beta'], weight: 9 },
     ],
   },
@@ -67,7 +67,7 @@ export const BLUEPRINT: Blueprint[] = [
     parts: [
       { from: ['capm-project-npv', 'risk-adjusted-choice'], weight: 9 },
       { from: ['capm-gordon', 'delayed-dividend'], weight: 8 },
-      { from: ['growing-pi', 'real-capm'], weight: 8 },
+      { from: ['real-capm'], weight: 8 },
     ],
   },
 ];

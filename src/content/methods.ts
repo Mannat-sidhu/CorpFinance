@@ -158,7 +158,6 @@ export const METHODS: Record<string, Method> = {
     name: 'After-tax salvage: sale price − tax on the gain',
     tex: '\\text{After-tax salvage} = S - t \\times (S - BV)',
   },
-  pi: { id: 'pi', name: 'Profitability index: NPV per euro invested', tex: 'PI = \\frac{NPV}{\\text{investment}}' },
 };
 
 export const CHARACTERS: Record<CharacterId, Character> = {

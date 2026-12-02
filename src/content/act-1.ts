@@ -9,13 +9,8 @@ export const ACT_1: Act = {
   chapters: 'BMA Ch1–2',
   blurb: 'Open the doors, hire a manager, sign a lease, take your first loan.',
   concepts: [
-    'real-financial',
-    'invest-finance',
-    'shareholder-value',
-    'opportunity-cost',
     'pv-fv',
     'npv',
-    'agency',
     'perpetuity',
     'delayed-perpetuity',
     'growing-perpetuity',
@@ -43,11 +38,6 @@ export const ACT_1: Act = {
             { who: 'margaux', text: 'One rule in this house: does a decision make us worth more to our owners? That number at the top is the score. Watch it.' },
           ],
         },
-        { kind: 'lesson', concepts: ['real-financial', 'invest-finance', 'shareholder-value'] },
-        { kind: 'problem', problem: 'assets-classify' },
-        { kind: 'problem', problem: 'decisions-classify' },
-        { kind: 'lesson', concepts: ['opportunity-cost'] },
-        { kind: 'problem', problem: 'goals-true-false' },
         {
           kind: 'story',
           beats: [
@@ -76,11 +66,9 @@ export const ACT_1: Act = {
             { who: 'narrator', text: 'Orders are flooding in. You hire a studio manager.' },
             { who: 'theo', mood: 'happy', text: 'Theo! Charmed. I’ll have this place humming. My bonus is on cash brought in this year, so trust me, I’m motivated.' },
             { who: 'margaux', mood: 'worried', text: 'His first expense claim: first class to Manchester. And Idris has sent the board a motion.' },
-            { who: 'margaux', text: 'Time we talked about whose interests this house is serving.' },
+            { who: 'margaux', text: 'Everyone in this house has an angle. The numbers are how we cut through it.' },
           ],
         },
-        { kind: 'lesson', concepts: ['agency'] },
-        { kind: 'problem', problem: 'agency-classify' },
         {
           kind: 'story',
           beats: [

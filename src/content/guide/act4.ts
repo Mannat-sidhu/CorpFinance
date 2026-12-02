@@ -99,15 +99,4 @@ export const GUIDE_4: Record<string, Guide> = {
     spot: ['“The equipment can be sold for €x at the end”. Find its book value first.'],
     check: { q: 'Fully depreciated asset sold for €40, tax 25%.', a: 'Book value 0, so tax €10 and you keep €30.' },
   },
-  'profitability-index': {
-    question: 'Money is limited. Which good projects get it?',
-    story: [
-      'Normally you accept every positive NPV project. But with a fixed budget you may not afford them all. Now each euro spent should work as hard as possible.',
-      'The profitability index is NPV earned per euro invested. Rank from highest, and fund down the list until the money runs out.',
-      'If projects cannot be split, check combinations: sometimes two mid-ranked ones fill the budget better than the top one alone. The goal is the largest total NPV.',
-    ],
-    symbols: [['PI', 'NPV ÷ initial investment']],
-    spot: ['“Budget of €x”, “capital is rationed”.'],
-    check: { q: 'Invest €100 for NPV €30, or €200 for NPV €50. Which has the higher index?', a: 'The first: 0.30 against 0.25.' },
-  },
 };
